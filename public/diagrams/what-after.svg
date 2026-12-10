@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" font-family="Inter Variable, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">What the sales engineer sees: one question, one answer with sources</title>
+  <desc id="d">A chat answer shows the steps the orchestrator took, first the Maximo agent and then the SAP agent using the Maximo result, and one answer in which every fact carries its source. The run ends in one of three ways: a full answer with sources, a stop because required information is missing, or a stop because a limit was reached.</desc>
+  <style>
+    .card { fill: #111113; stroke: #3f3f46; stroke-width: 1.5; }
+    .panel { fill: #18181b; stroke: #27272a; stroke-width: 1; }
+    .bubble { fill: #1a1430; stroke: #7c5cff; stroke-width: 1.5; }
+    .title { font-size: 16px; font-weight: 700; fill: #f5f5f5; }
+    .small { font-size: 12px; font-weight: 600; fill: #a1a1aa; letter-spacing: 0.06em; }
+    .step { font-size: 13px; font-weight: 600; fill: #e4e4e7; }
+    .muted { font-size: 12.5px; fill: #a1a1aa; }
+    .bar { fill: #3f3f46; }
+    .qbar { fill: #4c3d99; }
+    .chip { fill: #0e2a33; stroke: #22d3ee; stroke-width: 1; }
+    .chiptext { font-size: 11.5px; font-weight: 600; fill: #67e8f9; }
+    .ok { fill: #4ade80; }
+  </style>
+
+  <!-- Chat window -->
+  <rect class="card" x="10" y="10" width="610" height="400" rx="16"/>
+
+  <!-- Question bubble -->
+  <rect class="bubble" x="300" y="30" width="296" height="48" rx="14"/>
+  <rect class="qbar" x="318" y="44" width="230" height="8" rx="4"/>
+  <rect class="qbar" x="318" y="60" width="160" height="8" rx="4"/>
+
+  <!-- Steps -->
+  <rect class="panel" x="34" y="96" width="562" height="92" rx="10"/>
+  <text class="small" x="50" y="120">STEPS</text>
+  <circle class="ok" cx="56" cy="142" r="5"/>
+  <text class="step" x="70" y="147">Maximo agent</text>
+  <text class="muted" x="180" y="147">finds the equipment record</text>
+  <circle class="ok" cx="56" cy="170" r="5"/>
+  <text class="step" x="70" y="175">SAP agent</text>
+  <text class="muted" x="180" y="175">uses the Maximo result as its input</text>
+
+  <!-- Answer -->
+  <text class="title" x="34" y="222">Answer</text>
+  <rect class="bar" x="34" y="246" width="300" height="9" rx="4.5"/>
+  <rect class="chip" x="490" y="239" width="106" height="22" rx="11"/>
+  <text class="chiptext" x="543" y="254" text-anchor="middle">IBM Maximo</text>
+  <rect class="bar" x="34" y="286" width="240" height="9" rx="4.5"/>
+  <rect class="chip" x="490" y="279" width="106" height="22" rx="11"/>
+  <text class="chiptext" x="543" y="294" text-anchor="middle">SAP</text>
+  <rect class="bar" x="34" y="326" width="270" height="9" rx="4.5"/>
+  <rect class="chip" x="490" y="319" width="106" height="22" rx="11"/>
+  <text class="chiptext" x="543" y="334" text-anchor="middle">SAP</text>
+  <text class="muted" x="34" y="382">Every fact links back to the system it came from.</text>
+
+  <!-- Possible outcomes -->
+  <text class="small" x="660" y="46">EVERY RUN ENDS IN ONE OF THREE WAYS</text>
+  <rect x="660" y="66" width="300" height="56" rx="28" fill="#0f2417" stroke="#4ade80"/>
+  <text x="684" y="99" font-size="14" font-weight="700" fill="#86efac">Full answer with sources</text>
+  <rect x="660" y="138" width="300" height="56" rx="28" fill="#2a1d0b" stroke="#f59e0b"/>
+  <text x="684" y="164" font-size="14" font-weight="700" fill="#fbbf24">Stopped: information missing</text>
+  <text x="684" y="182" font-size="12" fill="#a1a1aa">no call to the next system</text>
+  <rect x="660" y="210" width="300" height="56" rx="28" fill="#2a1215" stroke="#f87171"/>
+  <text x="684" y="236" font-size="14" font-weight="700" fill="#fca5a5">Stopped: limit reached</text>
+  <text x="684" y="254" font-size="12" fill="#a1a1aa">budget or time</text>
+  <text class="muted" x="660" y="300">When something is missing, it stops</text>
+  <text class="muted" x="660" y="320">and says so instead of guessing.</text>
+</svg>

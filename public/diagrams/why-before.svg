@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 380" font-family="Inter Variable, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Before: the same manual routine for every question</title>
+  <desc id="d">For every customer question a sales engineer logs into SAP and IBM Maximo, searches both, copies the results and connects them by hand. Then the next question starts the same routine again. The cost: time away from the customer, slower answers and the risk of a mismatch slipping in.</desc>
+  <style>
+    .person { fill: #1a1430; stroke: #7c5cff; stroke-width: 2; }
+    .ghost { fill: #120f20; stroke: #7c5cff; stroke-width: 1.2; opacity: 0.55; }
+    .sys { fill: #0e2a33; stroke: #22d3ee; stroke-width: 1.5; }
+    .manual { fill: #2a1215; stroke: #f87171; stroke-width: 2; stroke-dasharray: 6 4; }
+    .cost { fill: #1c0f11; stroke: #7f1d1d; stroke-width: 1.2; }
+    .title { font-size: 16px; font-weight: 700; fill: #f5f5f5; }
+    .text { font-size: 13px; fill: #a1a1aa; }
+    .label { font-size: 12.5px; fill: #fca5a5; }
+    .loop { font-size: 13.5px; font-weight: 700; fill: #f87171; }
+    .costtext { font-size: 13.5px; font-weight: 600; fill: #fecaca; }
+    .line { stroke: #f87171; stroke-width: 1.8; fill: none; stroke-dasharray: 6 5; }
+    .loopline { stroke: #f87171; stroke-width: 2.2; fill: none; stroke-dasharray: 7 5; }
+    .icon { stroke: #f87171; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .tip { fill: #f87171; }
+  </style>
+  <defs>
+    <marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="tip" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <!-- Question after question: stacked cards behind the engineer -->
+  <rect class="ghost" x="36" y="79" width="180" height="84" rx="12"/>
+  <rect class="ghost" x="28" y="87" width="180" height="84" rx="12"/>
+  <rect class="person" x="20" y="95" width="180" height="84" rx="12"/>
+  <text class="title" x="110" y="131" text-anchor="middle">Sales engineer</text>
+  <text class="text" x="110" y="153" text-anchor="middle">question after question</text>
+
+  <!-- Systems -->
+  <rect class="sys" x="380" y="15" width="230" height="76" rx="12"/>
+  <text class="title" x="495" y="48" text-anchor="middle">SAP</text>
+  <text class="text" x="495" y="70" text-anchor="middle">purchasing, business processes</text>
+  <rect class="sys" x="380" y="183" width="230" height="76" rx="12"/>
+  <text class="title" x="495" y="216" text-anchor="middle">IBM Maximo</text>
+  <text class="text" x="495" y="238" text-anchor="middle">equipment, maintenance</text>
+
+  <!-- Manual answer -->
+  <rect class="manual" x="770" y="95" width="190" height="84" rx="12"/>
+  <text class="title" x="865" y="131" text-anchor="middle">Answer</text>
+  <text class="text" x="865" y="153" text-anchor="middle">pieced together by hand</text>
+
+  <!-- Engineer to systems -->
+  <path class="line" d="M200,120 C290,100 310,58 376,53" marker-end="url(#w)"/>
+  <text class="label" x="285" y="70" text-anchor="middle">log in, search</text>
+  <path class="line" d="M200,155 C290,175 310,217 376,221" marker-end="url(#w)"/>
+  <text class="label" x="285" y="214" text-anchor="middle">log in, search</text>
+
+  <!-- Systems to answer -->
+  <path class="line" d="M610,53 C680,58 700,100 766,122" marker-end="url(#w)"/>
+  <text class="label" x="700" y="70" text-anchor="middle">copy</text>
+  <path class="line" d="M610,221 C680,217 700,176 766,154" marker-end="url(#w)"/>
+  <text class="label" x="700" y="214" text-anchor="middle">copy</text>
+
+  <!-- Loop back: the next question starts again -->
+  <path class="loopline" d="M865,181 C865,300 110,300 110,183" marker-end="url(#w)"/>
+  <text class="loop" x="490" y="284" text-anchor="middle">Next question: the same routine again</text>
+
+  <!-- Cost strip -->
+  <rect class="cost" x="20" y="314" width="300" height="50" rx="25"/>
+  <circle class="icon" cx="52" cy="339" r="11"/>
+  <path class="icon" d="M52,332 L52,339 L57,343"/>
+  <text class="costtext" x="74" y="344">Time away from the customer</text>
+
+  <rect class="cost" x="340" y="314" width="300" height="50" rx="25"/>
+  <path class="icon" d="M364,328 L380,328 M364,350 L380,350 M366,328 C366,337 378,341 378,350 M378,328 C378,337 366,341 366,350"/>
+  <text class="costtext" x="394" y="344">Slower answers to customers</text>
+
+  <rect class="cost" x="660" y="314" width="300" height="50" rx="25"/>
+  <path class="icon" d="M692,328 L703,348 L681,348 Z"/>
+  <path class="icon" d="M692,335 L692,341 M692,345 L692,345.5"/>
+  <text class="costtext" x="714" y="344">Mismatches can slip in</text>
+</svg>

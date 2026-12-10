@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" font-family="Inter Variable, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">How the customs code check works</title>
+  <desc id="d">A user enters a product ID. Code looks up the product, the AI model compares its description with the text of the assigned CN code, and code calculates the score. If the code fits, a result card is shown. If not, code searches the CN list for candidates, the model ranks them, and code checks every candidate again. A person approves any change, which goes into a change log and an import file. The model never writes a code on its own.</desc>
+  <style>
+    .code { fill: #161618; stroke: #a1a1aa; stroke-width: 1.5; }
+    .model { fill: #1a1430; stroke: #7c5cff; stroke-width: 2; }
+    .data { fill: #0e2a33; stroke: #22d3ee; stroke-width: 1.5; }
+    .human { fill: #2a1d0b; stroke: #f59e0b; stroke-width: 2; }
+    .group { fill: none; stroke: #3f3f46; stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .title { font-size: 14px; font-weight: 700; fill: #f5f5f5; }
+    .text { font-size: 12px; fill: #a1a1aa; }
+    .grouplabel { font-size: 12px; font-weight: 600; fill: #a1a1aa; letter-spacing: 0.06em; }
+    .yes { font-size: 12.5px; font-weight: 700; fill: #4ade80; }
+    .no { font-size: 12.5px; font-weight: 700; fill: #f87171; }
+    .note { font-size: 13px; fill: #d4d4d8; }
+    .legend { font-size: 12px; fill: #a1a1aa; }
+    .line { stroke: #71717a; stroke-width: 1.8; fill: none; }
+    .tip { fill: #71717a; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="tip" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+
+  <!-- Row 1 -->
+  <rect class="human" x="10" y="40" width="150" height="70" rx="10"/>
+  <text class="title" x="85" y="70" text-anchor="middle">Product ID</text>
+  <text class="text" x="85" y="89" text-anchor="middle">one or a list</text>
+
+  <rect class="data" x="200" y="40" width="160" height="70" rx="10"/>
+  <text class="title" x="280" y="70" text-anchor="middle">Product lookup</text>
+  <text class="text" x="280" y="89" text-anchor="middle">descriptions, current code</text>
+
+  <rect class="model" x="400" y="40" width="160" height="70" rx="10"/>
+  <text class="title" x="480" y="70" text-anchor="middle">Compare</text>
+  <text class="text" x="480" y="89" text-anchor="middle">with the CN code text</text>
+
+  <rect class="code" x="600" y="40" width="150" height="70" rx="10"/>
+  <text class="title" x="675" y="70" text-anchor="middle">Score</text>
+  <text class="text" x="675" y="89" text-anchor="middle">calculated in code</text>
+
+  <path class="code" d="M845,33 L887,75 L845,117 L803,75 Z"/>
+  <text class="title" x="845" y="80" text-anchor="middle">Fits?</text>
+
+  <line class="line" x1="160" y1="75" x2="196" y2="75" marker-end="url(#a)"/>
+  <line class="line" x1="360" y1="75" x2="396" y2="75" marker-end="url(#a)"/>
+  <line class="line" x1="560" y1="75" x2="596" y2="75" marker-end="url(#a)"/>
+  <line class="line" x1="750" y1="75" x2="799" y2="75" marker-end="url(#a)"/>
+
+  <!-- Row 2: when the code does not fit -->
+  <rect class="group" x="300" y="160" width="470" height="110" rx="14"/>
+  <text class="grouplabel" x="318" y="182">IF IT DOES NOT FIT</text>
+  <rect class="code" x="318" y="195" width="130" height="58" rx="10"/>
+  <text class="title" x="383" y="219" text-anchor="middle">Re-check</text>
+  <text class="text" x="383" y="238" text-anchor="middle">every candidate</text>
+  <rect class="model" x="470" y="195" width="130" height="58" rx="10"/>
+  <text class="title" x="535" y="219" text-anchor="middle">Rank</text>
+  <text class="text" x="535" y="238" text-anchor="middle">candidates</text>
+  <rect class="data" x="622" y="195" width="130" height="58" rx="10"/>
+  <text class="title" x="687" y="219" text-anchor="middle">Search</text>
+  <text class="text" x="687" y="238" text-anchor="middle">the EU CN list</text>
+  <line class="line" x1="622" y1="224" x2="604" y2="224" marker-end="url(#a)"/>
+  <line class="line" x1="470" y1="224" x2="452" y2="224" marker-end="url(#a)"/>
+
+  <!-- No branch -->
+  <path class="line" d="M845,117 L845,224 L774,224" marker-end="url(#a)"/>
+  <text class="no" x="855" y="160">no</text>
+  <path class="line" d="M383,253 L383,290 L280,290 L280,318" marker-end="url(#a)"/>
+
+  <!-- Yes branch -->
+  <path class="line" d="M887,75 L955,75 L955,355 L364,355" marker-end="url(#a)"/>
+  <text class="yes" x="900" y="66">yes</text>
+
+  <!-- Row 3 -->
+  <rect class="code" x="200" y="322" width="160" height="66" rx="10"/>
+  <text class="title" x="280" y="350" text-anchor="middle">Result card</text>
+  <text class="text" x="280" y="369" text-anchor="middle">verdict and reason</text>
+
+  <rect class="human" x="10" y="322" width="150" height="66" rx="10"/>
+  <text class="title" x="85" y="350" text-anchor="middle">Person approves</text>
+  <text class="text" x="85" y="369" text-anchor="middle">change log, import file</text>
+  <line class="line" x1="200" y1="355" x2="164" y2="355" marker-end="url(#a)"/>
+
+  <!-- Legend -->
+  <rect class="model" x="420" y="397" width="14" height="14" rx="3"/>
+  <text class="legend" x="440" y="409">AI model</text>
+  <rect class="code" x="510" y="397" width="14" height="14" rx="3"/>
+  <text class="legend" x="530" y="409">code</text>
+  <rect class="data" x="580" y="397" width="14" height="14" rx="3"/>
+  <text class="legend" x="600" y="409">data</text>
+  <rect class="human" x="650" y="397" width="14" height="14" rx="3"/>
+  <text class="legend" x="670" y="409">person</text>
+</svg>

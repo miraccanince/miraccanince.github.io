@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 300" font-family="Inter Variable, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">One wrong customs code, three kinds of damage</title>
+  <desc id="d">Every exported item is declared with an 8-digit CN code. If the code is wrong, the company can face fines, an export that needed a licence can go out without one, and goods can be held at customs.</desc>
+  <style>
+    .item { fill: #1a1430; stroke: #7c5cff; stroke-width: 2; }
+    .code { fill: #2a1215; stroke: #f87171; stroke-width: 2; }
+    .risk { fill: #1c0f11; stroke: #7f1d1d; stroke-width: 1.4; }
+    .title { font-size: 16px; font-weight: 700; fill: #f5f5f5; }
+    .text { font-size: 13px; fill: #a1a1aa; }
+    .digits { font-size: 22px; font-weight: 700; fill: #e4e4e7; letter-spacing: 0.12em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .wrong { font-size: 22px; font-weight: 800; fill: #ef4444; letter-spacing: 0.12em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .risktitle { font-size: 15px; font-weight: 700; fill: #fecaca; }
+    .line { stroke: #f87171; stroke-width: 2; fill: none; }
+    .icon { stroke: #f87171; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .tip { fill: #f87171; }
+    .plain { stroke: #7c5cff; stroke-width: 2; fill: none; }
+    .ptip { fill: #7c5cff; }
+  </style>
+  <defs>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="tip" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ptip" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+
+  <!-- Exported item -->
+  <rect class="item" x="20" y="108" width="190" height="84" rx="12"/>
+  <text class="title" x="115" y="144" text-anchor="middle">Exported item</text>
+  <text class="text" x="115" y="166" text-anchor="middle">declared to customs</text>
+
+  <!-- CN code with one wrong digit -->
+  <rect class="code" x="290" y="98" width="250" height="104" rx="12"/>
+  <text class="text" x="415" y="126" text-anchor="middle">8-digit CN code</text>
+  <text class="digits" x="415" y="166" text-anchor="middle">8487 90 9<tspan class="wrong">0</tspan></text>
+  <line class="line" x1="486" y1="173" x2="502" y2="173" stroke-width="3"/>
+  <text class="text" x="415" y="192" text-anchor="middle">one wrong digit</text>
+
+  <line class="plain" x1="210" y1="150" x2="286" y2="150" marker-end="url(#p)"/>
+
+  <!-- Consequences -->
+  <path class="line" d="M540,130 C590,110 600,60 646,55" marker-end="url(#r)"/>
+  <line class="line" x1="540" y1="150" x2="646" y2="150" marker-end="url(#r)"/>
+  <path class="line" d="M540,170 C590,190 600,240 646,245" marker-end="url(#r)"/>
+
+  <rect class="risk" x="650" y="25" width="310" height="60" rx="30"/>
+  <circle class="icon" cx="684" cy="55" r="12"/>
+  <path class="icon" d="M684,48 L684,62 M680,51 C680,49 688,49 688,52 C688,55 680,55 680,58 C680,61 688,61 688,59"/>
+  <text class="risktitle" x="708" y="60">Fines and back payments</text>
+
+  <rect class="risk" x="650" y="120" width="310" height="60" rx="30"/>
+  <rect class="icon" x="673" y="139" width="22" height="22" rx="3"/>
+  <path class="icon" d="M678,145 L690,145 M678,150 L690,150 M678,155 L685,155"/>
+  <text class="risktitle" x="708" y="155">Export licences at risk</text>
+
+  <rect class="risk" x="650" y="215" width="310" height="60" rx="30"/>
+  <path class="icon" d="M672,245 L696,245 M684,233 L684,257 M676,237 L692,253 M692,237 L676,253"/>
+  <text class="risktitle" x="708" y="250">Goods held at customs</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" font-family="Inter Variable, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">The result card a user gets for each product</title>
+  <desc id="d">Each product gets one card with a verdict, a one-sentence reason, the product record next to the CN entry, any missing information and up to three checked alternative codes with an approve button. The four possible verdicts are: current code fits, more information needed, possible mismatch, and no CN code assigned.</desc>
+  <style>
+    .card { fill: #111113; stroke: #3f3f46; stroke-width: 1.5; }
+    .panel { fill: #18181b; stroke: #27272a; stroke-width: 1; }
+    .title { font-size: 16px; font-weight: 700; fill: #f5f5f5; }
+    .small { font-size: 12px; font-weight: 600; fill: #a1a1aa; letter-spacing: 0.06em; }
+    .text { font-size: 13px; fill: #d4d4d8; }
+    .muted { font-size: 12.5px; fill: #a1a1aa; }
+    .bar { fill: #3f3f46; }
+    .mono { font-size: 14px; font-weight: 700; fill: #e4e4e7; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; }
+    .btn { fill: url(#g); }
+    .btntext { font-size: 12px; font-weight: 700; fill: #050505; }
+    .ok { fill: #4ade80; }
+  </style>
+  <defs>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+  </defs>
+
+  <!-- Result card -->
+  <rect class="card" x="10" y="10" width="610" height="380" rx="16"/>
+  <text class="title" x="34" y="46">Product</text>
+  <rect x="440" y="27" width="156" height="28" rx="14" fill="#2a1d0b" stroke="#f59e0b"/>
+  <text x="518" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fbbf24">Possible mismatch</text>
+  <text class="muted" x="34" y="74">One-sentence reason for the verdict.</text>
+
+  <rect class="panel" x="34" y="92" width="276" height="96" rx="10"/>
+  <text class="small" x="50" y="116">PRODUCT RECORD</text>
+  <rect class="bar" x="50" y="132" width="220" height="9" rx="4.5"/>
+  <rect class="bar" x="50" y="150" width="180" height="9" rx="4.5"/>
+  <rect class="bar" x="50" y="168" width="200" height="9" rx="4.5"/>
+
+  <rect class="panel" x="324" y="92" width="272" height="96" rx="10"/>
+  <text class="small" x="340" y="116">CN ENTRY</text>
+  <rect class="bar" x="340" y="132" width="210" height="9" rx="4.5"/>
+  <rect class="bar" x="340" y="150" width="230" height="9" rx="4.5"/>
+  <rect class="bar" x="340" y="168" width="150" height="9" rx="4.5"/>
+
+  <text class="small" x="34" y="216">MISSING INFORMATION</text>
+  <rect class="bar" x="34" y="228" width="300" height="9" rx="4.5"/>
+
+  <text class="small" x="34" y="268">CHECKED ALTERNATIVES</text>
+  <g>
+    <circle class="ok" cx="44" cy="294" r="5"/>
+    <text class="mono" x="60" y="299">•••• •• ••</text>
+    <rect class="bar" x="180" y="290" width="240" height="9" rx="4.5"/>
+    <rect class="btn" x="510" y="281" width="86" height="26" rx="13"/>
+    <text class="btntext" x="553" y="298" text-anchor="middle">Approve</text>
+  </g>
+  <g>
+    <circle class="ok" cx="44" cy="336" r="5"/>
+    <text class="mono" x="60" y="341">•••• •• ••</text>
+    <rect class="bar" x="180" y="332" width="200" height="9" rx="4.5"/>
+    <rect class="btn" x="510" y="323" width="86" height="26" rx="13"/>
+    <text class="btntext" x="553" y="340" text-anchor="middle">Approve</text>
+  </g>
+  <text class="muted" x="34" y="376">Only codes that passed their own check are shown.</text>
+
+  <!-- Possible verdicts -->
+  <text class="small" x="660" y="46">FOUR POSSIBLE VERDICTS</text>
+  <rect x="660" y="66" width="300" height="50" rx="25" fill="#0f2417" stroke="#4ade80"/>
+  <text x="684" y="96" font-size="14" font-weight="700" fill="#86efac">Current code fits</text>
+  <rect x="660" y="130" width="300" height="50" rx="25" fill="#0e2a33" stroke="#22d3ee"/>
+  <text x="684" y="160" font-size="14" font-weight="700" fill="#67e8f9">More information needed</text>
+  <rect x="660" y="194" width="300" height="50" rx="25" fill="#2a1d0b" stroke="#f59e0b"/>
+  <text x="684" y="224" font-size="14" font-weight="700" fill="#fbbf24">Possible mismatch</text>
+  <rect x="660" y="258" width="300" height="50" rx="25" fill="#2a1215" stroke="#f87171"/>
+  <text x="684" y="288" font-size="14" font-weight="700" fill="#fca5a5">No CN code assigned</text>
+  <text class="muted" x="660" y="340">When it cannot decide, it says what is</text>
+  <text class="muted" x="660" y="360">missing instead of guessing.</text>
+</svg>
