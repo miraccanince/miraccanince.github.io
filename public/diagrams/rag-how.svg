@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 380" font-family="Inter Variable, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">How the document assistant answers a question</title>
-  <desc id="d">PDFs and spreadsheet rows are indexed per domain into a local vector store. A question is first looked up in a cache of earlier answers. Otherwise vector search and keyword search run together and their results are merged; a local model can rerank them. The local model then answers only from the retrieved text and lists the file and page or row behind the answer. Everything runs locally.</desc>
+  <desc id="d">PDFs and spreadsheet rows are indexed per domain into a local vector store. A question is first checked against earlier answers. Otherwise a search by meaning and a search by exact words run together and their results are combined; the AI model re-ranks them. The local model then answers only from these passages and lists the file and page or row behind the answer. Everything runs locally.</desc>
   <style>
     .code { fill: #161618; stroke: #a1a1aa; stroke-width: 1.5; }
     .model { fill: #1a1430; stroke: #7c5cff; stroke-width: 2; }
@@ -21,42 +21,42 @@
   </defs>
 
   <!-- Indexing -->
-  <text class="grouplabel" x="10" y="30">INDEXING, ONE FOLDER PER DOMAIN</text>
+  <text class="grouplabel" x="10" y="30">DOCUMENTS, GROUPED BY TOPIC</text>
   <rect class="data" x="10" y="44" width="150" height="66" rx="10"/>
-  <text class="title" x="85" y="72" text-anchor="middle">PDFs</text>
-  <text class="text" x="85" y="91" text-anchor="middle">chunks keep file, page</text>
+  <text class="title" x="85" y="72" text-anchor="middle">Manuals, PDFs</text>
+  <text class="text" x="85" y="91" text-anchor="middle">file and page kept</text>
   <rect class="data" x="10" y="124" width="150" height="66" rx="10"/>
-  <text class="title" x="85" y="152" text-anchor="middle">Spreadsheets</text>
-  <text class="text" x="85" y="171" text-anchor="middle">one record per row</text>
+  <text class="title" x="85" y="152" text-anchor="middle">Product lists</text>
+  <text class="text" x="85" y="171" text-anchor="middle">every row searchable</text>
   <rect class="data" x="200" y="84" width="160" height="66" rx="10"/>
-  <text class="title" x="280" y="112" text-anchor="middle">Local index</text>
-  <text class="text" x="280" y="131" text-anchor="middle">embeddings, tagged</text>
+  <text class="title" x="280" y="112" text-anchor="middle">Search index</text>
+  <text class="text" x="280" y="131" text-anchor="middle">on this machine</text>
   <path class="line" d="M160,77 L180,77 L180,110 L196,110" marker-end="url(#a)"/>
   <path class="line" d="M160,157 L180,157 L180,124 L196,124" marker-end="url(#a)"/>
 
   <!-- Question path -->
   <rect class="human" x="10" y="250" width="150" height="66" rx="10"/>
   <text class="title" x="85" y="278" text-anchor="middle">Question</text>
-  <text class="text" x="85" y="297" text-anchor="middle">one domain or all</text>
+  <text class="text" x="85" y="297" text-anchor="middle">one topic or all</text>
 
   <rect class="code" x="200" y="250" width="140" height="66" rx="10"/>
-  <text class="title" x="270" y="278" text-anchor="middle">Cache</text>
+  <text class="title" x="270" y="278" text-anchor="middle">Memory</text>
   <text class="text" x="270" y="297" text-anchor="middle">asked before?</text>
 
   <rect class="group" x="380" y="20" width="300" height="320" rx="14"/>
-  <text class="grouplabel" x="398" y="44">HYBRID SEARCH</text>
+  <text class="grouplabel" x="398" y="44">TWO SEARCHES AT ONCE</text>
   <rect class="code" x="398" y="60" width="124" height="60" rx="10"/>
-  <text class="title" x="460" y="86" text-anchor="middle">Vector</text>
-  <text class="text" x="460" y="104" text-anchor="middle">by meaning</text>
+  <text class="title" x="460" y="86" text-anchor="middle">By meaning</text>
+  <text class="text" x="460" y="104" text-anchor="middle">similar ideas</text>
   <rect class="code" x="538" y="60" width="124" height="60" rx="10"/>
-  <text class="title" x="600" y="86" text-anchor="middle">Keyword</text>
-  <text class="text" x="600" y="104" text-anchor="middle">BM25</text>
+  <text class="title" x="600" y="86" text-anchor="middle">By words</text>
+  <text class="text" x="600" y="104" text-anchor="middle">exact terms</text>
   <rect class="code" x="440" y="160" width="180" height="60" rx="10"/>
-  <text class="title" x="530" y="186" text-anchor="middle">Merge rankings</text>
-  <text class="text" x="530" y="204" text-anchor="middle">reciprocal rank fusion</text>
+  <text class="title" x="530" y="186" text-anchor="middle">Combine results</text>
+  <text class="text" x="530" y="204" text-anchor="middle">best of both lists</text>
   <rect class="model" x="440" y="256" width="180" height="60" rx="10"/>
-  <text class="title" x="530" y="282" text-anchor="middle">Rerank</text>
-  <text class="text" x="530" y="300" text-anchor="middle">optional, keeps top 3</text>
+  <text class="title" x="530" y="282" text-anchor="middle">AI re-ranks</text>
+  <text class="text" x="530" y="300" text-anchor="middle">keeps the top 3</text>
   <line class="line" x1="460" y1="120" x2="500" y2="156" marker-end="url(#a)"/>
   <line class="line" x1="600" y1="120" x2="560" y2="156" marker-end="url(#a)"/>
   <line class="line" x1="530" y1="220" x2="530" y2="252" marker-end="url(#a)"/>
@@ -68,17 +68,17 @@
 
   <!-- Answer -->
   <rect class="model" x="720" y="230" width="250" height="100" rx="10"/>
-  <text class="title" x="745" y="258">Local model answers</text>
-  <text class="text" x="745" y="278">only from the retrieved text</text>
+  <text class="title" x="745" y="258">AI answers locally</text>
+  <text class="text" x="745" y="278">only from these passages</text>
   <rect class="chip" x="745" y="292" width="112" height="22" rx="11"/>
   <text class="chiptext" x="801" y="307" text-anchor="middle">manual.pdf p. 1</text>
   <rect class="chip" x="865" y="292" width="80" height="22" rx="11"/>
   <text class="chiptext" x="905" y="307" text-anchor="middle">row 42</text>
   <line class="line" x1="620" y1="286" x2="716" y2="286" marker-end="url(#a)"/>
 
-  <text class="text" x="720" y="60">Embeddings, search and model</text>
-  <text class="text" x="720" y="80">all run locally: no document text</text>
-  <text class="text" x="720" y="100">goes to an external service.</text>
+  <text class="text" x="720" y="60">Search and AI model</text>
+  <text class="text" x="720" y="80">both run locally: no document</text>
+  <text class="text" x="720" y="100">leaves the machine.</text>
 
   <!-- Legend -->
   <rect class="model" x="720" y="146" width="14" height="14" rx="3"/>

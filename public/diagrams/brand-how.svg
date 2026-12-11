@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 330" font-family="Inter Variable, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">How the brand compliance check works</title>
-  <desc id="d">The AI model reads the guidelines PDF and proposes rules with exact checks. A person reviews and edits the rules. Python checks the ad copy for forbidden words, required text and lines in all capitals, and decides pass or fail. Only when a check fails, the model suggests a rewrite.</desc>
+  <desc id="d">The AI model reads the guidelines PDF and proposes rules. A person reviews and edits the rules. Code checks the ad for words to avoid, a required tagline and text in all capitals, and decides pass or fail. Only when a check fails, the model suggests a rewrite.</desc>
   <style>
     .code { fill: #161618; stroke: #a1a1aa; stroke-width: 1.5; }
     .model { fill: #1a1430; stroke: #7c5cff; stroke-width: 2; }
@@ -8,7 +8,7 @@
     .human { fill: #2a1d0b; stroke: #f59e0b; stroke-width: 2; }
     .title { font-size: 14px; font-weight: 700; fill: #f5f5f5; }
     .text { font-size: 12px; fill: #a1a1aa; }
-    .check { font-size: 12px; fill: #d4d4d8; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .check { font-size: 13px; fill: #d4d4d8; }
     .yes { font-size: 12.5px; font-weight: 700; fill: #4ade80; }
     .no { font-size: 12.5px; font-weight: 700; fill: #f87171; }
     .legend { font-size: 12px; fill: #a1a1aa; }
@@ -21,25 +21,25 @@
 
   <rect class="data" x="10" y="40" width="140" height="80" rx="10"/>
   <text class="title" x="80" y="74" text-anchor="middle">Guidelines</text>
-  <text class="text" x="80" y="94" text-anchor="middle">PDF</text>
+  <text class="text" x="80" y="94" text-anchor="middle">a long PDF</text>
 
   <rect class="model" x="185" y="40" width="170" height="80" rx="10"/>
-  <text class="title" x="270" y="74" text-anchor="middle">Extract rules</text>
-  <text class="text" x="270" y="94" text-anchor="middle">with optional exact checks</text>
+  <text class="title" x="270" y="74" text-anchor="middle">Read guidelines</text>
+  <text class="text" x="270" y="94" text-anchor="middle">AI turns it into rules</text>
 
   <rect class="human" x="390" y="40" width="170" height="80" rx="10"/>
   <text class="title" x="475" y="74" text-anchor="middle">Person reviews</text>
-  <text class="text" x="475" y="94" text-anchor="middle">fixes or adds checks</text>
+  <text class="text" x="475" y="94" text-anchor="middle">fixes or adds rules</text>
 
   <rect class="code" x="595" y="20" width="210" height="120" rx="10"/>
-  <text class="title" x="700" y="46" text-anchor="middle">Python decides</text>
-  <text class="check" x="615" y="74">forbidden_words</text>
-  <text class="check" x="615" y="96">required_text</text>
-  <text class="check" x="615" y="118">no_all_caps</text>
+  <text class="title" x="700" y="46" text-anchor="middle">Code decides</text>
+  <text class="check" x="615" y="74">Words to avoid</text>
+  <text class="check" x="615" y="96">Required tagline</text>
+  <text class="check" x="615" y="118">No shouting in capitals</text>
 
   <rect class="data" x="625" y="200" width="150" height="56" rx="10"/>
   <text class="title" x="700" y="224" text-anchor="middle">Ad copy</text>
-  <text class="text" x="700" y="242" text-anchor="middle">text to check</text>
+  <text class="text" x="700" y="242" text-anchor="middle">to be checked</text>
 
   <line class="line" x1="150" y1="80" x2="181" y2="80" marker-end="url(#a)"/>
   <line class="line" x1="355" y1="80" x2="386" y2="80" marker-end="url(#a)"/>
@@ -50,14 +50,14 @@
   <rect x="845" y="20" width="125" height="50" rx="25" fill="#0f2417" stroke="#4ade80"/>
   <text x="907" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#86efac">Pass</text>
   <rect class="model" x="845" y="100" width="125" height="66" rx="10"/>
-  <text class="title" x="907" y="128" text-anchor="middle">Suggest</text>
-  <text class="text" x="907" y="147" text-anchor="middle">a rewrite</text>
+  <text class="title" x="907" y="128" text-anchor="middle">AI suggests</text>
+  <text class="text" x="907" y="147" text-anchor="middle">better wording</text>
   <path class="line" d="M805,55 L841,45" marker-end="url(#a)"/>
   <path class="line" d="M805,105 L841,125" marker-end="url(#a)"/>
   <text class="yes" x="808" y="40">ok</text>
   <text class="no" x="808" y="136">fail</text>
 
-  <text class="text" x="10" y="200">The model reads and writes text.</text>
+  <text class="text" x="10" y="200">The AI reads and writes text.</text>
   <text class="text" x="10" y="220">It never decides pass or fail.</text>
 
   <!-- Legend -->

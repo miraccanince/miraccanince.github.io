@@ -1,6 +1,6 @@
 ---
 title: "Brand compliance checker"
-summary: "Reads a brand guidelines PDF, turns it into rules a person can review, and checks ad copy with plain code instead of letting the model judge."
+summary: "Turns a brand guidelines PDF into clear rules and checks every ad against them, with the same result every time."
 context: "Personal project, 2026"
 stack: ["Python", "LangGraph", "Ollama", "FastAPI", "Streamlit"]
 order: 4
@@ -12,31 +12,30 @@ links:
 
 ## Why
 
-Brand guidelines arrive as PDFs, and checking ad copy against them by hand is slow and inconsistent. The obvious idea is to let an AI model judge each ad. I tested that first, and it was not reliable: a model verdict for each rule flagged four of the seven model-judged rules in every one of the 12 test ads, including the compliant ones.
+Brand guidelines arrive as long PDFs. Checking every ad against them by hand is slow, and two reviewers often reach different answers. The obvious idea is to let an AI judge each ad.
 
-So the model should read the document, but not decide.
+I tested that first, and it did not work: the AI flagged the same problems in every ad, including ads that broke no rules. A checker that raises false alarms on every ad is one that people quickly stop trusting.
 
 ## How
 
-![The model extracts rules from the PDF, a person reviews them, Python checks the ad and the model suggests rewrites](/diagrams/brand-how.svg)
+![The AI reads the guidelines and proposes rules, a person reviews them, code checks the ad and the AI suggests better wording](/diagrams/brand-how.svg)
 
-A LangGraph workflow with three steps. The model reads the PDF and proposes rules, each with an optional exact check. A check is kept only if its words appear in the PDF. A person reviews the rules in an editable table and can fix or add checks. Then plain Python checks the ad: forbidden words, required text such as a tagline, and lines written in all capitals. Only when something fails does the model suggest a rewrite.
+So the work is split. The AI reads the guidelines and turns them into a list of rules, such as words to avoid or a tagline that must appear. A person reviews that list and can fix or add rules. Then plain code checks the ad against each rule. Only when something fails does the AI step in again, to suggest better wording.
 
-The pass or fail decision never comes from the model, so the result is repeatable and every failure names the rule and the matching text.
+The pass or fail decision never comes from the AI. The same ad always gets the same result, and every failure points to the exact rule and the exact words.
 
-- Python, LangGraph, a local model through Ollama, a FastAPI service and a Streamlit dashboard.
-- 78 offline tests that run without a model.
+- Built in Python with a local AI model, with a simple dashboard for reviewing rules and results.
 
 ## What
 
-![On 12 test ads, the checks found every violation they cover, with one false positive](/diagrams/brand-what.svg)
+![On 12 test ads, the checker found every problem it had a rule for, with one false alarm](/diagrams/brand-what.svg)
 
-On 12 ads written for this project, with 12 expected violations, the checks found every violation they cover. With the rules as extracted, that was 5 of 5 with no false positives. After adding tagline checks in the review table, it was 10 of 10 with one false positive.
+I tested it on 12 ads containing 12 known problems. Once the rules were reviewed by a person, the checker found all 10 problems it had a rule for, with a single false alarm.
 
 <div class="stats">
-  <div class="stat"><span class="stat-value">10 of 10</span><span class="stat-label">covered violations found, after review</span></div>
-  <div class="stat"><span class="stat-value">1</span><span class="stat-label">false positive in 12 ads</span></div>
-  <div class="stat"><span class="stat-value">2 of 12</span><span class="stat-label">violations not checkable as text rules</span></div>
+  <div class="stat"><span class="stat-value">10 of 10</span><span class="stat-label">problems found that had a rule</span></div>
+  <div class="stat"><span class="stat-value">1</span><span class="stat-label">false alarm in 12 ads</span></div>
+  <div class="stat"><span class="stat-value">2</span><span class="stat-label">problems left to a person, such as tone</span></div>
 </div>
 
-The two violations it cannot catch are about tone and a conditional disclaimer. They are listed as not evaluated rather than guessed. A small, single-run test set: it shows the checks work as designed, not accuracy on other guidelines.
+The two it could not catch, tone and a disclaimer that applies only in some cases, are reported as "not checked" instead of guessed. A small test, but it shows the approach: let the AI read, and let clear rules decide.

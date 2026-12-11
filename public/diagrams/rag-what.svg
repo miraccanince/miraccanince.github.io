@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 330" font-family="Inter Variable, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">Retrieval results by search setup</title>
-  <desc id="d">On 15 questions about technical documents, recall at 3 was 0.28 for vector search, 0.45 for keyword search, 0.55 for hybrid search and 0.53 for hybrid with reranking. On 6 questions about vehicle records, precision at 3 was 0.17 for vector, 0.78 for keyword, 0.39 for hybrid and 0.67 for hybrid with reranking.</desc>
+  <desc id="d">On 15 questions about technical documents, the share of needed evidence in the top 3 results was 28% searching by meaning, 45% by words, 55% combined and 53% combined with AI re-ranking. On 6 questions about vehicle records, the share of right records in the top 3 results was 17% by meaning, 78% by words, 39% combined and 67% combined with AI re-ranking.</desc>
   <style>
     .title { font-size: 15px; font-weight: 700; fill: #f5f5f5; }
     .text { font-size: 12.5px; fill: #a1a1aa; }
@@ -16,62 +16,62 @@
   </defs>
 
   <!-- Documents: recall@3, bar scale 300px = 1.0 -->
-  <text class="title" x="20" y="34">Technical documents</text>
-  <text class="text" x="20" y="54">recall@3 · 15 questions</text>
+  <text class="title" x="20" y="34">Guideline documents</text>
+  <text class="text" x="20" y="54">needed evidence in the top 3 results · 15 questions</text>
   <g transform="translate(0,80)">
-    <text class="label" x="20" y="15">Vector</text>
+    <text class="label" x="20" y="15">By meaning</text>
     <rect class="track" x="140" y="2" width="300" height="18" rx="4"/>
     <rect class="bar" x="140" y="2" width="84" height="18" rx="4"/>
-    <text class="val" x="232" y="16">0.28</text>
+    <text class="val" x="232" y="16">28%</text>
   </g>
   <g transform="translate(0,120)">
-    <text class="label" x="20" y="15">Keyword</text>
+    <text class="label" x="20" y="15">By words</text>
     <rect class="track" x="140" y="2" width="300" height="18" rx="4"/>
     <rect class="bar" x="140" y="2" width="135" height="18" rx="4"/>
-    <text class="val" x="283" y="16">0.45</text>
+    <text class="val" x="283" y="16">45%</text>
   </g>
   <g transform="translate(0,160)">
-    <text class="label" x="20" y="15">Hybrid</text>
+    <text class="label" x="20" y="15">Combined</text>
     <rect class="track" x="140" y="2" width="300" height="18" rx="4"/>
     <rect class="best" x="140" y="2" width="165" height="18" rx="4"/>
-    <text class="val" x="313" y="16">0.55</text>
+    <text class="val" x="313" y="16">55%</text>
   </g>
   <g transform="translate(0,200)">
-    <text class="label" x="20" y="15">Hybrid + rerank</text>
+    <text class="label" x="20" y="15">Combined + AI</text>
     <rect class="track" x="140" y="2" width="300" height="18" rx="4"/>
     <rect class="bar" x="140" y="2" width="159" height="18" rx="4"/>
-    <text class="val" x="307" y="16">0.53</text>
+    <text class="val" x="307" y="16">53%</text>
   </g>
 
   <!-- Vehicles: precision@3 -->
-  <text class="title" x="520" y="34">Vehicle records</text>
-  <text class="text" x="520" y="54">precision@3 · 6 questions</text>
+  <text class="title" x="520" y="34">Car list</text>
+  <text class="text" x="520" y="54">right records in the top 3 results · 6 questions</text>
   <g transform="translate(500,80)">
-    <text class="label" x="20" y="15">Vector</text>
+    <text class="label" x="20" y="15">By meaning</text>
     <rect class="track" x="140" y="2" width="300" height="18" rx="4"/>
     <rect class="bar" x="140" y="2" width="51" height="18" rx="4"/>
-    <text class="val" x="199" y="16">0.17</text>
+    <text class="val" x="199" y="16">17%</text>
   </g>
   <g transform="translate(500,120)">
-    <text class="label" x="20" y="15">Keyword</text>
+    <text class="label" x="20" y="15">By words</text>
     <rect class="track" x="140" y="2" width="300" height="18" rx="4"/>
     <rect class="best" x="140" y="2" width="234" height="18" rx="4"/>
-    <text class="val" x="382" y="16">0.78</text>
+    <text class="val" x="382" y="16">78%</text>
   </g>
   <g transform="translate(500,160)">
-    <text class="label" x="20" y="15">Hybrid</text>
+    <text class="label" x="20" y="15">Combined</text>
     <rect class="track" x="140" y="2" width="300" height="18" rx="4"/>
     <rect class="bar" x="140" y="2" width="117" height="18" rx="4"/>
-    <text class="val" x="265" y="16">0.39</text>
+    <text class="val" x="265" y="16">39%</text>
   </g>
   <g transform="translate(500,200)">
-    <text class="label" x="20" y="15">Hybrid + rerank</text>
+    <text class="label" x="20" y="15">Combined + AI</text>
     <rect class="track" x="140" y="2" width="300" height="18" rx="4"/>
     <rect class="bar" x="140" y="2" width="201" height="18" rx="4"/>
-    <text class="val" x="349" y="16">0.67</text>
+    <text class="val" x="349" y="16">67%</text>
   </g>
 
   <line class="axis" x1="20" y1="256" x2="960" y2="256"/>
-  <text class="text" x="20" y="284">Best setup per data type highlighted. One run; with this few questions, one question moves a</text>
-  <text class="text" x="20" y="304">result by 0.07 (documents) or 0.17 (vehicles), so most gaps are within noise.</text>
+  <text class="text" x="20" y="284">Best method per data type highlighted. One small test: a single question can move a result</text>
+  <text class="text" x="20" y="304">by 7 points (documents) or 17 points (cars), so read the gaps as a direction.</text>
 </svg>
