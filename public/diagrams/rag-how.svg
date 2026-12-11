@@ -21,15 +21,15 @@
   </defs>
 
   <!-- Indexing -->
-  <text class="grouplabel" x="10" y="30">DOCUMENTS, GROUPED BY TOPIC</text>
+  <text class="grouplabel" x="10" y="30">KNOWLEDGE SOURCES</text>
   <rect class="data" x="10" y="44" width="150" height="66" rx="10"/>
-  <text class="title" x="85" y="72" text-anchor="middle">Manuals, PDFs</text>
-  <text class="text" x="85" y="91" text-anchor="middle">file and page kept</text>
+  <text class="title" x="85" y="72" text-anchor="middle">Manuals, guidelines</text>
+  <text class="text" x="85" y="91" text-anchor="middle">PDF, file and page kept</text>
   <rect class="data" x="10" y="124" width="150" height="66" rx="10"/>
   <text class="title" x="85" y="152" text-anchor="middle">Product lists</text>
   <text class="text" x="85" y="171" text-anchor="middle">every row searchable</text>
   <rect class="data" x="200" y="84" width="160" height="66" rx="10"/>
-  <text class="title" x="280" y="112" text-anchor="middle">Search index</text>
+  <text class="title" x="280" y="112" text-anchor="middle">Knowledge base</text>
   <text class="text" x="280" y="131" text-anchor="middle">on this machine</text>
   <path class="line" d="M160,77 L180,77 L180,110 L196,110" marker-end="url(#a)"/>
   <path class="line" d="M160,157 L180,157 L180,124 L196,124" marker-end="url(#a)"/>
@@ -37,7 +37,7 @@
   <!-- Question path -->
   <rect class="human" x="10" y="250" width="150" height="66" rx="10"/>
   <text class="title" x="85" y="278" text-anchor="middle">Question</text>
-  <text class="text" x="85" y="297" text-anchor="middle">one topic or all</text>
+  <text class="text" x="85" y="297" text-anchor="middle">one source or all</text>
 
   <rect class="code" x="200" y="250" width="140" height="66" rx="10"/>
   <text class="title" x="270" y="278" text-anchor="middle">Memory</text>
