@@ -51,7 +51,7 @@
 
   <rect class="dev" x="386" y="130" width="150" height="80" rx="12"/>
   <text class="title" x="461" y="164" text-anchor="middle">Network</text>
-  <text class="text" x="461" y="184" text-anchor="middle">CAN, Ethernet</text>
+  <text class="text" x="461" y="184" text-anchor="middle">data on the way</text>
 
   <path class="flow" d="M536,170 L592,170" marker-end="url(#ga)"/>
   <rect class="plat" x="602" y="130" width="150" height="80" rx="12"/>

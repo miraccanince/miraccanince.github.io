@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 280" font-family="Inter Variable, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">The release gate</title>
-  <desc id="d">A new build runs the automated regression suite. If every test passes, the build can be released. If a test fails, it goes back to the developers with the exact failing step, and the fixed build runs the same suite again.</desc>
+  <desc id="d">Every new version runs the same automated tests. If all pass, it can be released. If a test fails, it goes back to the developers with the exact step that failed, and the fixed version runs the same tests again.</desc>
   <style>
     .node { fill: #111113; stroke: #3f3f46; stroke-width: 1.5; }
     .suite { fill: #1a1430; stroke: #7c5cff; stroke-width: 2; }
@@ -18,12 +18,12 @@
   </defs>
 
   <rect class="node" x="20" y="60" width="170" height="70" rx="12"/>
-  <text class="title" x="105" y="90" text-anchor="middle">New build</text>
+  <text class="title" x="105" y="90" text-anchor="middle">New version</text>
   <text class="text" x="105" y="109" text-anchor="middle">of the platform</text>
 
   <rect class="suite" x="250" y="40" width="240" height="110" rx="12"/>
-  <text class="title" x="370" y="70" text-anchor="middle">Regression suite</text>
-  <text class="text" x="370" y="90" text-anchor="middle">same tests, every time</text>
+  <text class="title" x="370" y="70" text-anchor="middle">Automated tests</text>
+  <text class="text" x="370" y="90" text-anchor="middle">same checks, every time</text>
   <g transform="translate(290,106)">
     <rect width="14" height="14" rx="3" fill="#4ade80"/><rect x="20" width="14" height="14" rx="3" fill="#4ade80"/><rect x="40" width="14" height="14" rx="3" fill="#4ade80"/><rect x="60" width="14" height="14" rx="3" fill="#4ade80"/><rect x="80" width="14" height="14" rx="3" fill="#f87171"/><rect x="100" width="14" height="14" rx="3" fill="#4ade80"/><rect x="120" width="14" height="14" rx="3" fill="#4ade80"/><rect x="140" width="14" height="14" rx="3" fill="#4ade80"/>
   </g>
@@ -38,8 +38,8 @@
   <text class="title" x="690" y="149" text-anchor="middle">Back to developers</text>
   <text class="text" x="690" y="168" text-anchor="middle">with the exact failing step</text>
   <path class="line" d="M490,120 L576,150" marker-end="url(#a)"/>
-  <text class="no" x="510" y="150">a test fails</text>
+  <text class="no" x="500" y="172">a test fails</text>
 
   <path class="line" d="M690,190 L690,240 L105,240 L105,134" marker-end="url(#a)"/>
-  <text class="text" x="330" y="262">fixed build runs the same suite again</text>
+  <text class="text" x="330" y="262">fixed version runs the same tests again</text>
 </svg>

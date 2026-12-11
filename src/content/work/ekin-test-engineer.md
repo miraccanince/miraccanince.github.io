@@ -14,20 +14,22 @@ cover: "/diagrams/ekin-how.svg"
 
 Ekin builds AI traffic enforcement and smart city devices, such as Ekin Spotter, Box Spotter and X Spotter: units in the street that read licence plates, detect speed and violations, and collect traffic data for police and cities. That data travels from the device, over the network, into a platform and onto a screen, and it has to arrive correctly at every step.
 
-With large deployments, every new release of the platform can break something that worked before, somewhere in that chain. Checking all of it by hand before each release is slow and easy to get wrong.
+With many devices in use, every new version of the platform can break something that worked before. Checking all of it by hand before each release is slow and easy to get wrong.
 
 ## How
 
-![Two kinds of automated tests: Python suites with Playwright and Selenium test the platform the way a user would, and data-flow checks verify messages from devices over CAN and Ethernet](/diagrams/ekin-how.svg)
+![Two kinds of automated tests: scripts that use the platform the way a person would, and checks that the data sent by the devices arrives complete and correct](/diagrams/ekin-how.svg)
 
-I built Python test automation suites with Playwright and Selenium that use the platforms the way a person would: log in, open a view, check that the right data appears. They cover both new functions and regression, the things that already worked and must keep working.
+I built two kinds of automated tests.
 
-Below the screen, I validated the data flows themselves: that messages from the devices over CAN and Ethernet arrive complete and correct in the platform.
+**1. The platform, as people use it.** Python test scripts that click through the platform the way a person would: log in, open a page, check that the right data appears. They cover new features and everything that already worked and must keep working.
+
+**2. The data from the devices.** Checks that the data sent by the devices arrives in the platform complete and correct.
 
 ## What
 
-![The release gate: a new build runs the automated regression suite; if it passes it can be released, if not it goes back to the developers with the failing test](/diagrams/ekin-what.svg)
+![The release gate: every new version runs the same automated tests; if they pass it can be released, if not it goes back to the developers with the failing step](/diagrams/ekin-what.svg)
 
-Regression testing moved from repeated manual checks to automated suites that run the same way every time, across large-scale IoT deployments. A failing test points to the exact step that broke, so developers know where to look.
+Repeated manual checks became automated tests that run the same way on every new version. When a test fails, it shows the exact step that broke, so developers know where to look.
 
-This is where I learned to treat a test suite as part of the product. I now do the same for AI agents: fixed test cases, run on every change, so a new version is only trusted once it has been measured.
+This is where I learned to treat tests as part of the product. I now do the same for AI agents: fixed test cases, run on every change, so a new version is only trusted once it has been measured.

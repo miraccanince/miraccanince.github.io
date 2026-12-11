@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 360" font-family="Inter Variable, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t d">
-  <title id="t">Two layers of automated tests</title>
-  <desc id="d">At the top, Python test suites with Playwright and Selenium use the web platform like a person: log in, open a view, check the data shown. At the bottom, data-flow checks verify that messages from devices over CAN and Ethernet arrive complete and correct in the platform. Both feed one test report.</desc>
+  <title id="t">Two kinds of automated tests</title>
+  <desc id="d">At the top, automated test scripts use the web platform like a person would: log in, open a page, check the data shown. At the bottom, automated checks verify that data sent by the devices arrives complete and correct in the platform. Both feed one test report.</desc>
   <style>
     .code { fill: #161618; stroke: #a1a1aa; stroke-width: 1.5; }
     .tool { fill: #1a1430; stroke: #7c5cff; stroke-width: 2; }
@@ -19,15 +19,15 @@
   </defs>
 
   <!-- Layer 1: UI -->
-  <text class="label" x="20" y="30">LAYER 1 · THE PLATFORM, AS A USER SEES IT</text>
+  <text class="label" x="20" y="30">1 · DOES THE PLATFORM WORK FOR THE PEOPLE USING IT?</text>
   <rect class="code" x="20" y="46" width="210" height="110" rx="12"/>
-  <text class="title" x="40" y="74">Python suite</text>
-  <text class="mono" x="40" y="98">login()</text>
-  <text class="mono" x="40" y="118">open_view("devices")</text>
-  <text class="mono" x="40" y="138">assert data_shown()</text>
+  <text class="title" x="40" y="74">Automated test</text>
+  <text class="text" x="40" y="98">1. log in</text>
+  <text class="text" x="40" y="118">2. open a page</text>
+  <text class="text" x="40" y="138">3. check the data shown</text>
   <rect class="tool" x="280" y="66" width="170" height="70" rx="12"/>
-  <text class="title" x="365" y="96" text-anchor="middle">Playwright</text>
-  <text class="text" x="365" y="115" text-anchor="middle">and Selenium</text>
+  <text class="title" x="365" y="96" text-anchor="middle">Robot user</text>
+  <text class="text" x="365" y="115" text-anchor="middle">clicks like a person</text>
   <rect x="500" y="46" width="250" height="110" rx="12" fill="#111113" stroke="#3f3f46"/>
   <rect x="500" y="46" width="250" height="24" rx="12" fill="#18181b"/>
   <circle cx="518" cy="58" r="4" fill="#f87171"/><circle cx="532" cy="58" r="4" fill="#f59e0b"/><circle cx="546" cy="58" r="4" fill="#4ade80"/>
@@ -38,12 +38,12 @@
   <line class="line" x1="450" y1="101" x2="496" y2="101" marker-end="url(#a)"/>
 
   <!-- Layer 2: data flow -->
-  <text class="label" x="20" y="200">LAYER 2 · THE DATA UNDERNEATH</text>
+  <text class="label" x="20" y="200">2 · DOES THE DEVICE DATA ARRIVE CORRECTLY?</text>
   <rect class="dev" x="20" y="216" width="150" height="70" rx="12"/>
   <text class="title" x="95" y="246" text-anchor="middle">Device</text>
   <text class="text" x="95" y="265" text-anchor="middle">sends messages</text>
   <rect class="dev" x="220" y="216" width="150" height="70" rx="12"/>
-  <text class="title" x="295" y="246" text-anchor="middle">CAN, Ethernet</text>
+  <text class="title" x="295" y="246" text-anchor="middle">Network</text>
   <text class="text" x="295" y="265" text-anchor="middle">on the way</text>
   <rect class="tool" x="420" y="216" width="150" height="70" rx="12"/>
   <text class="title" x="495" y="246" text-anchor="middle">Platform</text>
