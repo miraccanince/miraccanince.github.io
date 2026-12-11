@@ -12,9 +12,11 @@ links:
 
 ## Why
 
-Brand guidelines arrive as long PDFs. Checking every ad against them by hand is slow, and two reviewers often reach different answers. The obvious idea is to let an AI judge each ad.
+Every ad a company publishes speaks for its brand. The guidelines say what an ad may and may not say: words to avoid, a tagline that must appear, and claims such as "free" or "guaranteed" that can mislead customers and lead to complaints or legal action.
 
-I tested that first, and it did not work: the AI flagged the same problems in every ad, including ads that broke no rules. A checker that raises false alarms on every ad is one that people quickly stop trusting.
+But those rules sit in a long PDF, while ads are written by many people across teams, agencies and channels. Every ad waits for a reviewer, and two reviewers reading the same PDF often reach different answers. Campaigns go out later, and a mistake that slips through is seen by every customer.
+
+An AI that judges each ad sounds like the fix. I tested that first, and it failed: it flagged the same problems in every ad, including ads that broke no rules. A checker that raises an alarm on every ad is one that people quickly learn to ignore.
 
 ## How
 
