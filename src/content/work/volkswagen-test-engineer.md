@@ -2,7 +2,7 @@
 title: "Test Engineer for the Volkswagen ID.4"
 summary: "Testing how the ID.4's software works together across control units, and presenting the results directly to Volkswagen as function owner."
 context: "Jservice GmbH · Sep 2022 - Aug 2024"
-stack: ["Python", "Vector CANoe", "HIL testing", "CAN bus", "Automotive Ethernet"]
+stack: ["Python", "API test automation", "Vector CANoe", "HIL testing", "CAN bus", "Automotive Ethernet"]
 order: 3
 kind: "experience"
 cover: "/diagrams/vw-how.svg"
@@ -18,11 +18,11 @@ Every software release has to work as one system. The later a fault is found in 
 
 ## How
 
-![Test setup: Python tests drive Vector CANoe, which talks to the real control unit over CAN bus and Ethernet while the rest of the car is simulated; results flow into a test report](/diagrams/vw-how.svg)
+![Test setup: Python tests call the infotainment API directly and drive Vector CANoe, which talks to the real control unit over CAN bus and Ethernet while the rest of the car is simulated; results flow into a test report](/diagrams/vw-how.svg)
 
 Integration testing happens on a hardware-in-the-loop (HIL) bench: the real control unit sits on the bench, and the rest of the car is simulated around it. With Vector CANoe I sent and checked the messages on CAN bus and Ethernet, and verified that the units worked together as the car expects.
 
-I automated the infotainment validation with Python, so the same checks ran on every ID.4 release instead of being repeated by hand.
+I also built Python test automation for the infotainment system's API: the tests call the API directly, check every response, and run the same way on every ID.4 release instead of being repeated by hand.
 
 ## What
 
