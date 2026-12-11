@@ -1,5 +1,5 @@
 ---
-title: "Brand compliance checker"
+title: "Brand compliance agent"
 summary: "Turns a brand guidelines PDF into clear rules and checks every ad against them, with the same result every time."
 context: "Personal project, 2026"
 stack: ["Python", "LangGraph", "Ollama", "FastAPI", "Streamlit"]
@@ -30,9 +30,9 @@ The pass or fail decision never comes from the AI. The same ad always gets the s
 
 ## What
 
-![On 12 test ads, the checker found every problem it had a rule for, with one false alarm](/diagrams/brand-what.svg)
+![On 12 test ads, the agent found every problem it had a rule for, with one false alarm](/diagrams/brand-what.svg)
 
-I tested it on 12 ads containing 12 known problems. Once the rules were reviewed by a person, the checker found all 10 problems it had a rule for, with a single false alarm.
+I tested it on 12 ads containing 12 known problems. Once the rules were reviewed by a person, the agent found all 10 problems it had a rule for, with a single false alarm.
 
 <div class="stats">
   <div class="stat"><span class="stat-value">10 of 10</span><span class="stat-label">problems found that had a rule</span></div>
