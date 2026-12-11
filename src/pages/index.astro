@@ -16,14 +16,8 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
   </section>
 
   <section id="work" class="work">
-    <div class="work-head">
-      <h2>Projects</h2>
-      <div class="arrows" hidden>
-        <button type="button" class="arrow" data-dir="-1" aria-label="Previous project">&larr;</button>
-        <button type="button" class="arrow" data-dir="1" aria-label="Next project">&rarr;</button>
-      </div>
-    </div>
-    <ul class="carousel" tabindex="0" aria-label="Projects, scroll horizontally">
+    <h2>Projects</h2>
+    <ul class="projects">
       {work.map((item, i) => (
         <li class="slide" style={`--i: ${i}`}>
           <a class="project" href={`/work/${item.id}`}>
@@ -45,32 +39,3 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
   </section>
 </Base>
 
-<script>
-  const track = document.querySelector<HTMLElement>('.carousel');
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.arrow');
-
-  const arrows = document.querySelector<HTMLElement>('.arrows');
-
-  function update() {
-    if (!track) return;
-    const max = track.scrollWidth - track.clientWidth - 1;
-    if (arrows) arrows.hidden = max <= 0;
-    buttons.forEach((b) => {
-      const dir = Number(b.dataset.dir);
-      b.disabled = dir < 0 ? track.scrollLeft <= 0 : track.scrollLeft >= max;
-    });
-  }
-
-  buttons.forEach((b) =>
-    b.addEventListener('click', () => {
-      if (!track) return;
-      const slide = track.querySelector<HTMLElement>('.slide');
-      const step = slide ? slide.offsetWidth + 16 : track.clientWidth;
-      track.scrollBy({ left: Number(b.dataset.dir) * step, behavior: 'smooth' });
-    }),
-  );
-
-  track?.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
-</script>

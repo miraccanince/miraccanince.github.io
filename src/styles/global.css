@@ -124,41 +124,22 @@ h2 { font-size: 1.6rem; margin-top: 2.75rem; font-weight: 600; }
 .hero { max-width: 44rem; padding: 2.5rem 0 2rem; }
 
 
-/* Work carousel */
+/* Work grid */
 .work { padding-top: 1rem; }
-.work-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
-.work-head h2 { margin: 0; }
-.arrows[hidden] { display: none; }
-.arrows { display: flex; gap: 0.5rem; }
-.arrow {
-  width: 2.4rem; height: 2.4rem;
-  border: 1px solid var(--border); border-radius: 999px;
-  background: var(--surface); color: var(--text);
-  font-size: 1rem; cursor: pointer;
-  transition: border-color 0.2s, transform 0.2s;
-}
-.arrow:hover:not(:disabled) { border-color: var(--accent); transform: scale(1.06); }
-.arrow:disabled { opacity: 0.3; cursor: default; }
+.work h2 { margin: 0; }
 
-.carousel {
+.projects {
   margin: 1.75rem 0 0;
   padding: 0.5rem 0 1.5rem;
   list-style: none;
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
 }
-.carousel:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 .slide {
-  flex: 0 0 calc((100% - 1.25rem) / 2);
-  scroll-snap-align: start;
   animation: rise 0.6s ease-out both;
-  animation-delay: calc(0.25s + var(--i) * 0.12s);
+  animation-delay: calc(0.25s + var(--i) * 0.08s);
 }
 
 /* Card with a gradient border that lights up on hover */
@@ -270,8 +251,12 @@ article pre { overflow-x: auto; padding: 1rem; background: var(--surface); borde
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
 .reveal.visible { opacity: 1; transform: none; }
 
+@media (max-width: 960px) {
+  .projects { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (max-width: 720px) {
-  .slide { flex-basis: 85%; }
+  .projects { grid-template-columns: 1fr; }
   .zoom img { width: 680px; max-width: none; }
   .zoom-hint { display: block; }
   .nav-divider { display: none; }
@@ -286,7 +271,6 @@ article pre { overflow-x: auto; padding: 1rem; background: var(--surface); borde
   html { scroll-behavior: auto; }
   body::before, .gradient-text { animation: none; }
   .slide, .intro > * { animation: none; }
-  .carousel { scroll-behavior: auto; }
-  .project, .cover img, .arrow, .more span, .social { transition: none; }
+  .project, .cover img, .more span, .social { transition: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
