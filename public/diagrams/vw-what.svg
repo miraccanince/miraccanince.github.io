@@ -42,7 +42,7 @@
   <rect class="node" x="720" y="160" width="200" height="56" rx="12"/>
   <circle cx="740" cy="188" r="10" fill="#a78bfa"/><text class="num" x="740" y="192" text-anchor="middle">2</text>
   <text class="title" x="758" y="185">Automated tests</text>
-  <text class="text" x="758" y="202">on the HIL bench</text>
+  <text class="text" x="758" y="202">API and CAN</text>
 
   <rect class="vw" x="560" y="262" width="200" height="56" rx="12"/>
   <circle cx="580" cy="290" r="10" fill="#22d3ee"/><text class="num" x="580" y="294" text-anchor="middle">3</text>

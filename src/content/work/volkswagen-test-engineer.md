@@ -1,8 +1,8 @@
 ---
 title: "Test Engineer for the Volkswagen ID.4"
-summary: "Testing how the ID.4's software works together across control units, and presenting the results directly to Volkswagen as function owner."
+summary: "API test automation for the infotainment web interface and CAN communication tests in Vector CANoe, with results presented directly to Volkswagen as function owner."
 context: "Jservice GmbH · Sep 2022 - Aug 2024"
-stack: ["Python", "API test automation", "Vector CANoe", "HIL testing", "CAN bus", "Automotive Ethernet"]
+stack: ["Python", "API test automation", "Vector CANoe", "CAN", "HIL testing"]
 order: 3
 kind: "experience"
 cover: "/diagrams/vw-how.svg"
@@ -18,11 +18,13 @@ Every software release has to work as one system. The later a fault is found in 
 
 ## How
 
-![Test setup: Python tests call the infotainment API directly and drive Vector CANoe, which talks to the real control unit over CAN bus and Ethernet while the rest of the car is simulated; results flow into a test report](/diagrams/vw-how.svg)
+![Two test projects: Python automation for the API of the infotainment web interface, and CAN communication tests in Vector CANoe with a simulation of the rest of the car on a hardware-in-the-loop bench](/diagrams/vw-how.svg)
 
-Integration testing happens on a hardware-in-the-loop (HIL) bench: the real control unit sits on the bench, and the rest of the car is simulated around it. With Vector CANoe I sent and checked the messages on CAN bus and Ethernet, and verified that the units worked together as the car expects.
+I worked on two test projects for the ID.4 infotainment system.
 
-I also built Python test automation for the infotainment system's API: the tests call the API directly, check every response, and run the same way on every ID.4 release instead of being repeated by hand.
+**1. API test automation.** I built a Python test suite for the API of the Volkswagen infotainment web interface. It calls the API directly, checks every response, and runs the same way on every release, instead of the checks being repeated by hand.
+
+**2. CAN communication.** The infotainment unit talks to the rest of the car over CAN. On a hardware-in-the-loop (HIL) bench, the real infotainment unit sat on the bench, and we built a simulation of the other control units in Vector CANoe. CANoe then sent and checked the CAN messages between them, so we could verify the communication without a complete car.
 
 ## What
 
