@@ -7,12 +7,36 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
 
 <Base>
   <section class="intro hero">
-    <span class="eyebrow">AI engineer · Netherlands</span>
+    <span class="eyebrow">AI engineer · 3+ years in engineering · Netherlands</span>
     <h1>Hi, I'm <span class="gradient-text">Mirac</span>.</h1>
     <p class="lead">
       I build AI agents on the systems companies already run. I work next to the people who will use them, and I
       measure whether they actually help.
     </p>
+  </section>
+
+  <section class="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">Experience</h2>
+    <ol class="timeline">
+      <li class="job job-current" style="--i: 0">
+        <span class="job-years">2026 - now</span>
+        <h3>AI Engineer</h3>
+        <p class="job-org">Damen Shipyards · internship and MSc thesis</p>
+        <p>Agents on enterprise systems such as SAP and IBM Maximo, built with the people who use them.</p>
+      </li>
+      <li class="job" style="--i: 1">
+        <span class="job-years">2024 - 2025</span>
+        <h3>Test Engineer</h3>
+        <p class="job-org">Ekin Smart City Solutions</p>
+        <p>Python test automation for large-scale IoT platforms.</p>
+      </li>
+      <li class="job" style="--i: 2">
+        <span class="job-years">2022 - 2024</span>
+        <h3>Test Engineer</h3>
+        <p class="job-org">Jservice · Volkswagen ID.4</p>
+        <p>Vehicle software integration tests, with results presented to Volkswagen as function owner.</p>
+      </li>
+    </ol>
   </section>
 
   <section id="work" class="work">
