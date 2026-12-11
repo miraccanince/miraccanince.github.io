@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" font-family="Inter Variable, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">Two test projects on the ID.4 infotainment system</title>
-  <desc id="d">Project 1: Python test automation calls the API of the Volkswagen infotainment web interface and checks every response, with the same suite running on every release. Project 2: in Vector CANoe, a simulation of the rest of the car exchanges CAN messages with the real infotainment unit on a hardware-in-the-loop bench, and CANoe checks the communication. Both produce test reports presented to Volkswagen.</desc>
+  <desc id="d">Project 1: automated test scripts check the Volkswagen infotainment web interface on every release, so nobody has to repeat the checks by hand. Project 2: the rest of the car is simulated in software, the real infotainment unit sits on a test bench, and every message between them is checked automatically, without needing a complete car. Both produce test reports presented to Volkswagen.</desc>
   <style>
     .lane { fill: #0c0c0e; stroke: #27272a; stroke-width: 1.5; }
-    .code { fill: #161618; stroke: #a1a1aa; stroke-width: 1.5; }
     .auto { fill: #1a1430; stroke: #7c5cff; stroke-width: 2; }
     .hw { fill: #0e2a33; stroke: #22d3ee; stroke-width: 2; }
     .sim { fill: #111113; stroke: #52525b; stroke-width: 1.5; stroke-dasharray: 4 4; }
@@ -11,7 +10,6 @@
     .human { fill: #2a1d0b; stroke: #f59e0b; stroke-width: 2; }
     .title { font-size: 14px; font-weight: 700; fill: #f5f5f5; }
     .text { font-size: 12px; fill: #a1a1aa; }
-    .mono { font-size: 11.5px; fill: #c4b5fd; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
     .num { font-size: 12px; font-weight: 700; fill: #050505; }
     .lanetitle { font-size: 13px; font-weight: 700; fill: #f5f5f5; letter-spacing: 0.02em; }
     .api { stroke: #4ade80; stroke-width: 2.5; fill: none; }
@@ -27,49 +25,47 @@
     <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="otip" d="M0,0 L10,5 L0,10 z"/></marker>
   </defs>
 
-  <!-- Lane 1: API -->
+  <!-- Lane 1 -->
   <rect class="lane" x="10" y="10" width="960" height="150" rx="16"/>
   <circle cx="38" cy="38" r="12" fill="#4ade80"/><text class="num" x="38" y="42" text-anchor="middle">1</text>
-  <text class="lanetitle" x="58" y="43">API TESTS · INFOTAINMENT WEB INTERFACE</text>
+  <text class="lanetitle" x="58" y="43">AUTOMATED CHECKS OF THE INFOTAINMENT WEB INTERFACE</text>
 
-  <rect class="auto" x="40" y="62" width="230" height="84" rx="12"/>
-  <text class="title" x="58" y="86">Python test suite</text>
-  <text class="mono" x="58" y="108">r = api.get(endpoint)</text>
-  <text class="mono" x="58" y="128">assert r.ok and r.data</text>
+  <rect class="auto" x="40" y="70" width="230" height="68" rx="12"/>
+  <text class="title" x="155" y="98" text-anchor="middle">Automated test scripts</text>
+  <text class="text" x="155" y="117" text-anchor="middle">run without a person</text>
 
   <rect class="hw" x="350" y="70" width="240" height="68" rx="12"/>
   <text class="title" x="470" y="98" text-anchor="middle">Infotainment web interface</text>
-  <text class="text" x="470" y="117" text-anchor="middle">its API, called directly</text>
+  <text class="text" x="470" y="117" text-anchor="middle">the car's media and settings</text>
   <path class="api" d="M270,94 L346,94" marker-end="url(#g)"/>
   <path class="api" d="M346,114 L270,114" marker-end="url(#g)"/>
-  <text class="text" x="282" y="86">request</text>
-  <text class="text" x="282" y="132">response</text>
+  <text class="text" x="286" y="86">ask</text>
+  <text class="text" x="286" y="132">check</text>
 
   <rect class="ok" x="680" y="70" width="270" height="68" rx="12"/>
-  <text class="title" x="815" y="98" text-anchor="middle">Same suite, every release</text>
-  <text class="text" x="815" y="117" text-anchor="middle">automated instead of by hand</text>
+  <text class="title" x="815" y="98" text-anchor="middle">Checked on every release</text>
+  <text class="text" x="815" y="117" text-anchor="middle">no repeating it by hand</text>
   <line class="line" x1="590" y1="104" x2="676" y2="104" marker-end="url(#a)"/>
 
-  <!-- Lane 2: CAN -->
+  <!-- Lane 2 -->
   <rect class="lane" x="10" y="176" width="960" height="150" rx="16"/>
   <circle cx="38" cy="204" r="12" fill="#f59e0b"/><text class="num" x="38" y="208" text-anchor="middle">2</text>
-  <text class="lanetitle" x="58" y="209">CAN COMMUNICATION · VECTOR CANOE, HIL BENCH</text>
+  <text class="lanetitle" x="58" y="209">DOES THE INFOTAINMENT UNIT TALK CORRECTLY WITH THE REST OF THE CAR?</text>
 
-  <rect class="sim" x="40" y="228" width="230" height="84" rx="12"/>
-  <text class="title" x="58" y="254">Simulated car in CANoe</text>
-  <text class="text" x="58" y="274">the other control units,</text>
-  <text class="text" x="58" y="292">built as a simulation</text>
+  <rect class="sim" x="40" y="236" width="230" height="68" rx="12"/>
+  <text class="title" x="155" y="264" text-anchor="middle">Virtual car</text>
+  <text class="text" x="155" y="283" text-anchor="middle">the rest of the car, simulated</text>
 
   <rect class="hw" x="350" y="236" width="240" height="68" rx="12"/>
   <text class="title" x="470" y="264" text-anchor="middle">Real infotainment unit</text>
-  <text class="text" x="470" y="283" text-anchor="middle">on the HIL bench</text>
+  <text class="text" x="470" y="283" text-anchor="middle">on a test bench, no car needed</text>
   <path class="bus" d="M270,262 L346,262" marker-end="url(#o)"/>
   <path class="bus" d="M346,280 L270,280" marker-end="url(#o)"/>
-  <text class="text" x="282" y="254">CAN</text>
+  <text class="text" x="278" y="252">messages</text>
 
   <rect class="ok" x="680" y="236" width="270" height="68" rx="12"/>
-  <text class="title" x="815" y="264" text-anchor="middle">CANoe checks every message</text>
-  <text class="text" x="815" y="283" text-anchor="middle">between the units</text>
+  <text class="title" x="815" y="264" text-anchor="middle">Every message checked</text>
+  <text class="text" x="815" y="283" text-anchor="middle">automatically, in both directions</text>
   <line class="line" x1="590" y1="270" x2="676" y2="270" marker-end="url(#a)"/>
 
   <!-- Reports -->

@@ -1,6 +1,6 @@
 ---
 title: "Test Engineer for the Volkswagen ID.4"
-summary: "API test automation for the infotainment web interface and CAN communication tests in Vector CANoe, with results presented directly to Volkswagen as function owner."
+summary: "Two test projects on the ID.4 infotainment system, with results presented directly to Volkswagen as function owner."
 context: "Jservice GmbH · Sep 2022 - Aug 2024"
 stack: ["Python", "API test automation", "Vector CANoe", "CAN", "HIL testing"]
 order: 3
@@ -10,21 +10,21 @@ cover: "/diagrams/vw-how.svg"
 
 ## Why
 
-An electric car like the Volkswagen ID.4 is a network of control units (ECUs), built by different suppliers, that talk to each other over CAN bus and Ethernet. Each unit can work on its own and still fail as part of the car: a message arrives late, a screen shows the wrong state, a function does not start.
+A modern car like the Volkswagen ID.4 runs on many small computers, each built by a different supplier and all talking to each other. One part can work perfectly on its own and still fail inside the car: a screen shows the wrong state, or a function does not start.
 
-Every software release has to work as one system. The later a fault is found in a release cycle, the harder it is to fix, because more suppliers and more parts of the car are involved.
+Every software update has to work as one car. The later a problem is found, the more expensive it is to fix, because more suppliers and more parts of the car are involved.
 
-![A car is a network of control units from different suppliers, connected over CAN bus and Ethernet; one release has to work as one system](/diagrams/vw-why.svg)
+![A car is many small computers from different suppliers, connected by one internal network; every update has to work as one car](/diagrams/vw-why.svg)
 
 ## How
 
-![Two test projects: Python automation for the API of the infotainment web interface, and CAN communication tests in Vector CANoe with a simulation of the rest of the car on a hardware-in-the-loop bench](/diagrams/vw-how.svg)
+![Two test projects: automated checks of the infotainment web interface, and tests of how the infotainment unit talks to a simulated car on a test bench](/diagrams/vw-how.svg)
 
-I worked on two test projects for the ID.4 infotainment system.
+I worked on two test projects for the ID.4 infotainment system, the unit behind the car's screen, media and settings.
 
-**1. API test automation.** I built a Python test suite for the API of the Volkswagen infotainment web interface. It calls the API directly, checks every response, and runs the same way on every release, instead of the checks being repeated by hand.
+**1. Automated checks of the web interface.** I wrote Python test scripts that check the infotainment web interface automatically. The same checks run on every release, instead of someone repeating them by hand.
 
-**2. CAN communication.** The infotainment unit talks to the rest of the car over CAN. On a hardware-in-the-loop (HIL) bench, the real infotainment unit sat on the bench, and we built a simulation of the other control units in Vector CANoe. CANoe then sent and checked the CAN messages between them, so we could verify the communication without a complete car.
+**2. Communication with the rest of the car.** We put the real infotainment unit on a test bench and simulated the rest of the car in software (Vector CANoe). Every message between the two was then checked automatically, so problems were found without needing a complete car.
 
 ## What
 
