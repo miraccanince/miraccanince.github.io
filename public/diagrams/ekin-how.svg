@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 360" font-family="Inter Variable, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Two layers of automated tests</title>
+  <desc id="d">At the top, Python test suites with Playwright and Selenium use the web platform like a person: log in, open a view, check the data shown. At the bottom, data-flow checks verify that messages from devices over CAN and Ethernet arrive complete and correct in the platform. Both feed one test report.</desc>
+  <style>
+    .code { fill: #161618; stroke: #a1a1aa; stroke-width: 1.5; }
+    .tool { fill: #1a1430; stroke: #7c5cff; stroke-width: 2; }
+    .dev { fill: #0e2a33; stroke: #22d3ee; stroke-width: 1.8; }
+    .ok { fill: #0f2417; stroke: #4ade80; stroke-width: 1.8; }
+    .title { font-size: 14px; font-weight: 700; fill: #f5f5f5; }
+    .text { font-size: 12px; fill: #a1a1aa; }
+    .mono { font-size: 11.5px; fill: #c4b5fd; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .label { font-size: 12px; font-weight: 600; fill: #a1a1aa; letter-spacing: 0.06em; }
+    .line { stroke: #71717a; stroke-width: 1.8; fill: none; }
+    .tip { fill: #71717a; }
+    .check { font-size: 13px; font-weight: 700; fill: #4ade80; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="tip" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+
+  <!-- Layer 1: UI -->
+  <text class="label" x="20" y="30">LAYER 1 · THE PLATFORM, AS A USER SEES IT</text>
+  <rect class="code" x="20" y="46" width="210" height="110" rx="12"/>
+  <text class="title" x="40" y="74">Python suite</text>
+  <text class="mono" x="40" y="98">login()</text>
+  <text class="mono" x="40" y="118">open_view("devices")</text>
+  <text class="mono" x="40" y="138">assert data_shown()</text>
+  <rect class="tool" x="280" y="66" width="170" height="70" rx="12"/>
+  <text class="title" x="365" y="96" text-anchor="middle">Playwright</text>
+  <text class="text" x="365" y="115" text-anchor="middle">and Selenium</text>
+  <rect x="500" y="46" width="250" height="110" rx="12" fill="#111113" stroke="#3f3f46"/>
+  <rect x="500" y="46" width="250" height="24" rx="12" fill="#18181b"/>
+  <circle cx="518" cy="58" r="4" fill="#f87171"/><circle cx="532" cy="58" r="4" fill="#f59e0b"/><circle cx="546" cy="58" r="4" fill="#4ade80"/>
+  <text class="title" x="520" y="98">Web platform</text>
+  <rect x="520" y="110" width="160" height="8" rx="4" fill="#3f3f46"/>
+  <rect x="520" y="126" width="120" height="8" rx="4" fill="#3f3f46"/>
+  <line class="line" x1="230" y1="101" x2="276" y2="101" marker-end="url(#a)"/>
+  <line class="line" x1="450" y1="101" x2="496" y2="101" marker-end="url(#a)"/>
+
+  <!-- Layer 2: data flow -->
+  <text class="label" x="20" y="200">LAYER 2 · THE DATA UNDERNEATH</text>
+  <rect class="dev" x="20" y="216" width="150" height="70" rx="12"/>
+  <text class="title" x="95" y="246" text-anchor="middle">Device</text>
+  <text class="text" x="95" y="265" text-anchor="middle">sends messages</text>
+  <rect class="dev" x="220" y="216" width="150" height="70" rx="12"/>
+  <text class="title" x="295" y="246" text-anchor="middle">CAN, Ethernet</text>
+  <text class="text" x="295" y="265" text-anchor="middle">on the way</text>
+  <rect class="tool" x="420" y="216" width="150" height="70" rx="12"/>
+  <text class="title" x="495" y="246" text-anchor="middle">Platform</text>
+  <text class="text" x="495" y="265" text-anchor="middle">receives, stores</text>
+  <line class="line" x1="170" y1="251" x2="216" y2="251" marker-end="url(#a)"/>
+  <line class="line" x1="370" y1="251" x2="416" y2="251" marker-end="url(#a)"/>
+  <text class="check" x="600" y="244">✓ complete</text>
+  <text class="check" x="600" y="266">✓ correct</text>
+
+  <!-- Report -->
+  <rect class="ok" x="800" y="140" width="170" height="90" rx="12"/>
+  <text class="title" x="885" y="176" text-anchor="middle">Test report</text>
+  <text class="text" x="885" y="196" text-anchor="middle">pass or the exact</text>
+  <text class="text" x="885" y="212" text-anchor="middle">step that failed</text>
+  <path class="line" d="M750,101 L780,101 L780,170 L796,170" marker-end="url(#a)"/>
+  <path class="line" d="M700,251 L780,251 L780,200 L796,200" marker-end="url(#a)"/>
+</svg>

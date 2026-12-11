@@ -31,7 +31,7 @@
   <!-- centre -->
   <rect class="me" x="400" y="140" width="180" height="62" rx="31"/>
   <text class="title" x="490" y="167" text-anchor="middle">Function owner</text>
-  <text class="text" x="490" y="186" text-anchor="middle">me, coordinating</text>
+  <text class="text" x="490" y="186" text-anchor="middle">coordinating every step</text>
 
   <!-- nodes on ring -->
   <rect class="node" x="400" y="22" width="180" height="56" rx="12"/>

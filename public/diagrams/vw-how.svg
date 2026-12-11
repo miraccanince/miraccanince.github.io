@@ -61,7 +61,7 @@
   <path class="line" d="M345,170 L345,266" marker-end="url(#a)"/>
   <rect class="human" x="520" y="270" width="200" height="70" rx="12"/>
   <text class="title" x="620" y="299" text-anchor="middle">Volkswagen</text>
-  <text class="text" x="620" y="318" text-anchor="middle">presented by me</text>
+  <text class="text" x="620" y="318" text-anchor="middle">as function owner</text>
   <line class="line" x1="460" y1="305" x2="516" y2="305" marker-end="url(#a)"/>
 
   <line class="bus" x1="790" y1="300" x2="820" y2="300"/>

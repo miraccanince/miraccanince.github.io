@@ -1,9 +1,9 @@
 ---
 title: "Test Engineer for the Volkswagen ID.4"
-summary: "Testing how the ID.4's software works together across control units, and reporting the results to Volkswagen myself."
+summary: "Testing how the ID.4's software works together across control units, and presenting the results directly to Volkswagen as function owner."
 context: "Jservice GmbH · Sep 2022 - Aug 2024"
 stack: ["Python", "Vector CANoe", "HIL testing", "CAN bus", "Automotive Ethernet"]
-order: 2
+order: 3
 kind: "experience"
 cover: "/diagrams/vw-how.svg"
 ---
