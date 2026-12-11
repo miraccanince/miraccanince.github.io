@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 300" font-family="Inter Variable, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Results on 12 test ads with 12 expected violations</title>
+  <desc id="d">With the rules as extracted, exact checks covered 5 expected violations and found all 5, with no false positives. After adding tagline checks in the review step, they covered 10 and found all 10, with one false positive. Two violations, about tone and a conditional disclaimer, have no exact check and are reported as not evaluated.</desc>
+  <style>
+    .title { font-size: 15px; font-weight: 700; fill: #f5f5f5; }
+    .text { font-size: 12.5px; fill: #a1a1aa; }
+    .small { font-size: 12px; font-weight: 600; fill: #a1a1aa; letter-spacing: 0.06em; }
+    .found { fill: #4ade80; }
+    .missed { fill: none; stroke: #52525b; stroke-width: 1.5; stroke-dasharray: 3 3; }
+    .fp { fill: #f87171; }
+    .val { font-size: 15px; font-weight: 700; fill: #f5f5f5; }
+    .legend { font-size: 12px; fill: #a1a1aa; }
+  </style>
+
+  <text class="small" x="20" y="34">12 EXPECTED VIOLATIONS · EACH SQUARE IS ONE</text>
+
+  <!-- Row 1: as extracted -->
+  <text class="title" x="20" y="88">As extracted</text>
+  <text class="text" x="20" y="108">2 kinds of check</text>
+  <g transform="translate(230,66)">
+    <rect class="found" x="0" width="40" height="40" rx="6"/>
+    <rect class="found" x="48" width="40" height="40" rx="6"/>
+    <rect class="found" x="96" width="40" height="40" rx="6"/>
+    <rect class="found" x="144" width="40" height="40" rx="6"/>
+    <rect class="found" x="192" width="40" height="40" rx="6"/>
+    <rect class="missed" x="240" width="40" height="40" rx="6"/>
+    <rect class="missed" x="288" width="40" height="40" rx="6"/>
+    <rect class="missed" x="336" width="40" height="40" rx="6"/>
+    <rect class="missed" x="384" width="40" height="40" rx="6"/>
+    <rect class="missed" x="432" width="40" height="40" rx="6"/>
+    <rect class="missed" x="480" width="40" height="40" rx="6"/>
+    <rect class="missed" x="528" width="40" height="40" rx="6"/>
+  </g>
+  <text class="val" x="820" y="84">5 of 5 found</text>
+  <text class="text" x="820" y="104">0 false positives</text>
+
+  <!-- Row 2: after review -->
+  <text class="title" x="20" y="178">After review</text>
+  <text class="text" x="20" y="198">tagline checks added</text>
+  <g transform="translate(230,156)">
+    <rect class="found" x="0" width="40" height="40" rx="6"/>
+    <rect class="found" x="48" width="40" height="40" rx="6"/>
+    <rect class="found" x="96" width="40" height="40" rx="6"/>
+    <rect class="found" x="144" width="40" height="40" rx="6"/>
+    <rect class="found" x="192" width="40" height="40" rx="6"/>
+    <rect class="found" x="240" width="40" height="40" rx="6"/>
+    <rect class="found" x="288" width="40" height="40" rx="6"/>
+    <rect class="found" x="336" width="40" height="40" rx="6"/>
+    <rect class="found" x="384" width="40" height="40" rx="6"/>
+    <rect class="found" x="432" width="40" height="40" rx="6"/>
+    <rect class="missed" x="480" width="40" height="40" rx="6"/>
+    <rect class="missed" x="528" width="40" height="40" rx="6"/>
+  </g>
+  <text class="val" x="820" y="174">10 of 10 found</text>
+  <text class="text" x="820" y="194">1 false positive</text>
+
+  <!-- Legend -->
+  <rect class="found" x="20" y="252" width="16" height="16" rx="3"/>
+  <text class="legend" x="44" y="265">found by an exact check</text>
+  <rect class="missed" x="230" y="252" width="16" height="16" rx="3"/>
+  <text class="legend" x="254" y="265">no exact check, reported as not evaluated</text>
+  <text class="legend" x="560" y="265">The last two are about tone and a conditional disclaimer.</text>
+</svg>
