@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 340" font-family="Inter Variable, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">The release loop, with me as function owner</title>
+  <desc id="d">A loop repeated for every release: a new software release arrives, the automated tests run, a test report is written, the function owner presents it to Volkswagen, and other service providers fix the issues before the next release. The function owner sits at the centre, coordinating.</desc>
+  <style>
+    .node { fill: #111113; stroke: #3f3f46; stroke-width: 1.5; }
+    .me { fill: #2a1d0b; stroke: #f59e0b; stroke-width: 2.5; }
+    .vw { fill: #0e2a33; stroke: #22d3ee; stroke-width: 2; }
+    .title { font-size: 14px; font-weight: 700; fill: #f5f5f5; }
+    .text { font-size: 12px; fill: #a1a1aa; }
+    .num { font-size: 12px; font-weight: 700; fill: #050505; }
+    .ring { stroke: url(#g); stroke-width: 3; fill: none; }
+    .spoke { stroke: #f59e0b; stroke-width: 1.4; stroke-dasharray: 3 4; }
+    .gtip { fill: #22d3ee; }
+  </style>
+  <defs>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+    <marker id="ga" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="gtip" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+
+  <ellipse class="ring" cx="490" cy="170" rx="330" ry="125" stroke-dasharray="10 8"/>
+  <path class="ring" d="M800,120 A330,125 0 0 1 816,160" marker-end="url(#ga)"/>
+  <path class="ring" d="M180,220 A330,125 0 0 1 164,180" marker-end="url(#ga)"/>
+
+  <!-- spokes to centre -->
+  <line class="spoke" x1="490" y1="170" x2="490" y2="72"/>
+  <line class="spoke" x1="490" y1="170" x2="800" y2="190"/>
+  <line class="spoke" x1="490" y1="170" x2="640" y2="270"/>
+  <line class="spoke" x1="490" y1="170" x2="330" y2="270"/>
+  <line class="spoke" x1="490" y1="170" x2="180" y2="190"/>
+
+  <!-- centre -->
+  <rect class="me" x="400" y="140" width="180" height="62" rx="31"/>
+  <text class="title" x="490" y="167" text-anchor="middle">Function owner</text>
+  <text class="text" x="490" y="186" text-anchor="middle">me, coordinating</text>
+
+  <!-- nodes on ring -->
+  <rect class="node" x="400" y="22" width="180" height="56" rx="12"/>
+  <circle cx="420" cy="50" r="10" fill="#a78bfa"/><text class="num" x="420" y="54" text-anchor="middle">1</text>
+  <text class="title" x="438" y="47">New release</text>
+  <text class="text" x="438" y="64">ID.4 software</text>
+
+  <rect class="node" x="720" y="160" width="200" height="56" rx="12"/>
+  <circle cx="740" cy="188" r="10" fill="#a78bfa"/><text class="num" x="740" y="192" text-anchor="middle">2</text>
+  <text class="title" x="758" y="185">Automated tests</text>
+  <text class="text" x="758" y="202">on the HIL bench</text>
+
+  <rect class="vw" x="560" y="262" width="200" height="56" rx="12"/>
+  <circle cx="580" cy="290" r="10" fill="#22d3ee"/><text class="num" x="580" y="294" text-anchor="middle">3</text>
+  <text class="title" x="598" y="287">Report to VW</text>
+  <text class="text" x="598" y="304">presented directly</text>
+
+  <rect class="node" x="230" y="262" width="200" height="56" rx="12"/>
+  <circle cx="250" cy="290" r="10" fill="#a78bfa"/><text class="num" x="250" y="294" text-anchor="middle">4</text>
+  <text class="title" x="268" y="287">Issues assigned</text>
+  <text class="text" x="268" y="304">to service providers</text>
+
+  <rect class="node" x="60" y="160" width="200" height="56" rx="12"/>
+  <circle cx="80" cy="188" r="10" fill="#a78bfa"/><text class="num" x="80" y="192" text-anchor="middle">5</text>
+  <text class="title" x="98" y="185">Fix verified</text>
+  <text class="text" x="98" y="202">in the next release</text>
+</svg>

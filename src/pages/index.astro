@@ -2,7 +2,9 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
-const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const experience = all.filter((item) => item.data.kind === 'experience');
+const work = all.filter((item) => item.data.kind === 'project');
 ---
 
 <Base>
@@ -15,28 +17,27 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
     </p>
   </section>
 
-  <section class="experience" aria-labelledby="experience-title">
-    <h2 id="experience-title">Experience</h2>
-    <ol class="timeline">
-      <li class="job job-current" style="--i: 0">
-        <span class="job-years">2026 - now</span>
-        <h3>AI Engineer</h3>
-        <p class="job-org">Damen Shipyards · internship and MSc thesis</p>
-        <p>Agents on enterprise systems such as SAP and IBM Maximo, built with the people who use them.</p>
-      </li>
-      <li class="job" style="--i: 1">
-        <span class="job-years">2024 - 2025</span>
-        <h3>Test Engineer</h3>
-        <p class="job-org">Ekin Smart City Solutions</p>
-        <p>Python test automation for large-scale IoT platforms.</p>
-      </li>
-      <li class="job" style="--i: 2">
-        <span class="job-years">2022 - 2024</span>
-        <h3>Test Engineer</h3>
-        <p class="job-org">Jservice · Volkswagen ID.4</p>
-        <p>Vehicle software integration tests, with results presented to Volkswagen as function owner.</p>
-      </li>
-    </ol>
+  <section id="experience" class="work experience">
+    <h2>Experience</h2>
+    <ul class="projects">
+      {experience.map((item, i) => (
+        <li class="slide" style={`--i: ${i}`}>
+          <a class="project" href={`/work/${item.id}`}>
+            <div class="cover">
+              {item.data.cover
+                ? <img src={item.data.cover} alt="" loading="lazy" />
+                : <span class="cover-title">{item.data.title}</span>}
+            </div>
+            <div class="project-body">
+              <div class="context">{item.data.context}</div>
+              <h3>{item.data.title}</h3>
+              <p>{item.data.summary}</p>
+              <span class="more">Read more <span>&rarr;</span></span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <section id="work" class="work">

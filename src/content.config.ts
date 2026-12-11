@@ -10,6 +10,7 @@ const work = defineCollection({
     context: z.string(),
     stack: z.array(z.string()),
     order: z.number(),
+    kind: z.enum(['project', 'experience']).default('project'),
     cover: z.string().optional(),
     links: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
   }),

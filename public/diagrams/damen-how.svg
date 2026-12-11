@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 380" font-family="Inter Variable, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">How I work with users at Damen</title>
+  <desc id="d">A loop: sit with the users, build a first version, test it with them, change it based on their feedback, and repeat. Once it works for them, it is demonstrated to business and technical stakeholders. The agents work inside enterprise systems such as SAP and IBM Maximo.</desc>
+  <style>
+    .human { fill: #2a1d0b; stroke: #f59e0b; stroke-width: 2; }
+    .build { fill: #1a1430; stroke: #7c5cff; stroke-width: 2; }
+    .data { fill: #0e2a33; stroke: #22d3ee; stroke-width: 1.5; }
+    .title { font-size: 15px; font-weight: 700; fill: #f5f5f5; }
+    .text { font-size: 12.5px; fill: #a1a1aa; }
+    .step { font-size: 12px; font-weight: 700; fill: #050505; }
+    .label { font-size: 12px; font-weight: 600; fill: #a1a1aa; letter-spacing: 0.06em; }
+    .loop { stroke: url(#g); stroke-width: 3; fill: none; }
+    .line { stroke: #71717a; stroke-width: 1.8; fill: none; }
+    .tip { fill: #71717a; }
+    .gtip { fill: #22d3ee; }
+  </style>
+  <defs>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="tip" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="ga" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="gtip" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+
+  <text class="label" x="40" y="34">BUILT WITH THE PEOPLE WHO USE IT</text>
+
+  <!-- Loop ring -->
+  <ellipse class="loop" cx="330" cy="200" rx="230" ry="120" stroke-dasharray="10 8"/>
+  <path class="loop" d="M520,135 A230,120 0 0 1 553,175" marker-end="url(#ga)"/>
+  <path class="loop" d="M140,265 A230,120 0 0 1 107,225" marker-end="url(#ga)"/>
+
+  <!-- Steps on the loop -->
+  <g>
+    <rect class="human" x="230" y="52" width="200" height="64" rx="12"/>
+    <circle cx="252" cy="84" r="11" fill="#f59e0b"/><text class="step" x="252" y="88" text-anchor="middle">1</text>
+    <text class="title" x="272" y="80">Sit with users</text>
+    <text class="text" x="272" y="99">see how they search today</text>
+  </g>
+  <g>
+    <rect class="build" x="470" y="168" width="190" height="64" rx="12"/>
+    <circle cx="492" cy="200" r="11" fill="#7c5cff"/><text class="step" x="492" y="204" text-anchor="middle" fill="#f5f5f5">2</text>
+    <text class="title" x="512" y="196">First version</text>
+    <text class="text" x="512" y="215">as early as possible</text>
+  </g>
+  <g>
+    <rect class="human" x="230" y="284" width="200" height="64" rx="12"/>
+    <circle cx="252" cy="316" r="11" fill="#f59e0b"/><text class="step" x="252" y="320" text-anchor="middle">3</text>
+    <text class="title" x="272" y="312">Test with users</text>
+    <text class="text" x="272" y="331">on their real questions</text>
+  </g>
+  <g>
+    <rect class="build" x="0" y="168" width="200" height="64" rx="12"/>
+    <circle cx="22" cy="200" r="11" fill="#7c5cff"/><text class="step" x="22" y="204" text-anchor="middle" fill="#f5f5f5">4</text>
+    <text class="title" x="42" y="196">Change it</text>
+    <text class="text" x="42" y="215">based on their feedback</text>
+  </g>
+
+  <!-- Systems in the middle -->
+  <rect class="data" x="270" y="168" width="120" height="30" rx="8"/>
+  <text x="330" y="188" text-anchor="middle" font-size="12.5" font-weight="700" fill="#67e8f9">SAP</text>
+  <rect class="data" x="270" y="204" width="120" height="30" rx="8"/>
+  <text x="330" y="224" text-anchor="middle" font-size="12.5" font-weight="700" fill="#67e8f9">IBM Maximo</text>
+
+  <!-- Demo -->
+  <line class="line" x1="660" y1="200" x2="726" y2="200" marker-end="url(#a)"/>
+  <text class="text" x="672" y="190">ready</text>
+  <rect x="730" y="150" width="240" height="100" rx="14" fill="#0f2417" stroke="#4ade80" stroke-width="2"/>
+  <circle cx="754" cy="182" r="11" fill="#4ade80"/><text class="step" x="754" y="186" text-anchor="middle">5</text>
+  <text class="title" x="774" y="187">Demo to stakeholders</text>
+  <text class="text" x="754" y="222">business and technical</text>
+</svg>

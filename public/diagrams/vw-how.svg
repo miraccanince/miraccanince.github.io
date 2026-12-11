@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 360" font-family="Inter Variable, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Hardware-in-the-loop test setup</title>
+  <desc id="d">Python test scripts drive Vector CANoe. CANoe sends and checks messages over CAN bus and Ethernet to the real control unit on a hardware-in-the-loop bench, while the rest of the car is simulated around it. Results flow into a test report that goes to Volkswagen.</desc>
+  <style>
+    .code { fill: #161618; stroke: #a1a1aa; stroke-width: 1.5; }
+    .tool { fill: #1a1430; stroke: #7c5cff; stroke-width: 2; }
+    .hw { fill: #0e2a33; stroke: #22d3ee; stroke-width: 2; }
+    .sim { fill: none; stroke: #3f3f46; stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .human { fill: #2a1d0b; stroke: #f59e0b; stroke-width: 2; }
+    .title { font-size: 14px; font-weight: 700; fill: #f5f5f5; }
+    .text { font-size: 12px; fill: #a1a1aa; }
+    .mono { font-size: 11.5px; fill: #c4b5fd; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .label { font-size: 12px; font-weight: 600; fill: #a1a1aa; letter-spacing: 0.06em; }
+    .bus { stroke: #f59e0b; stroke-width: 2.5; fill: none; }
+    .eth { stroke: #22d3ee; stroke-width: 2.5; fill: none; stroke-dasharray: 8 5; }
+    .line { stroke: #71717a; stroke-width: 1.8; fill: none; }
+    .tip { fill: #71717a; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="tip" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+
+  <!-- Python -->
+  <rect class="code" x="10" y="60" width="200" height="130" rx="12"/>
+  <text class="title" x="30" y="88">Python tests</text>
+  <text class="mono" x="30" y="114">send(request)</text>
+  <text class="mono" x="30" y="134">expect(response)</text>
+  <text class="mono" x="30" y="154">check(screen_state)</text>
+  <text class="text" x="30" y="178">same checks every release</text>
+
+  <!-- CANoe -->
+  <rect class="tool" x="260" y="80" width="170" height="90" rx="12"/>
+  <text class="title" x="345" y="116" text-anchor="middle">Vector CANoe</text>
+  <text class="text" x="345" y="136" text-anchor="middle">sends and checks</text>
+  <text class="text" x="345" y="152" text-anchor="middle">every message</text>
+  <line class="line" x1="210" y1="125" x2="256" y2="125" marker-end="url(#a)"/>
+
+  <!-- HIL bench -->
+  <rect class="sim" x="490" y="20" width="480" height="230" rx="16"/>
+  <text class="label" x="510" y="46">HARDWARE-IN-THE-LOOP BENCH</text>
+  <rect class="hw" x="520" y="80" width="190" height="90" rx="12"/>
+  <text class="title" x="615" y="116" text-anchor="middle">Real control unit</text>
+  <text class="text" x="615" y="136" text-anchor="middle">e.g. infotainment</text>
+  <text class="text" x="615" y="152" text-anchor="middle">the unit under test</text>
+  <rect x="760" y="70" width="190" height="110" rx="12" fill="#111113" stroke="#52525b" stroke-dasharray="4 4"/>
+  <text class="title" x="855" y="106" text-anchor="middle">Simulated car</text>
+  <text class="text" x="855" y="126" text-anchor="middle">every other unit,</text>
+  <text class="text" x="855" y="142" text-anchor="middle">sensors and signals</text>
+  <text class="text" x="855" y="158" text-anchor="middle">in software</text>
+  <line class="line" x1="710" y1="125" x2="756" y2="125" marker-end="url(#a)" marker-start="url(#a)"/>
+
+  <path class="bus" d="M430,110 L516,110"/>
+  <path class="eth" d="M430,140 L516,140"/>
+  <text class="text" x="440" y="102">CAN bus</text>
+  <text class="text" x="440" y="160">Ethernet</text>
+
+  <!-- Report -->
+  <rect class="code" x="260" y="270" width="200" height="70" rx="12"/>
+  <text class="title" x="360" y="299" text-anchor="middle">Test report</text>
+  <text class="text" x="360" y="318" text-anchor="middle">pass, fail, evidence</text>
+  <path class="line" d="M345,170 L345,266" marker-end="url(#a)"/>
+  <rect class="human" x="520" y="270" width="200" height="70" rx="12"/>
+  <text class="title" x="620" y="299" text-anchor="middle">Volkswagen</text>
+  <text class="text" x="620" y="318" text-anchor="middle">presented by me</text>
+  <line class="line" x1="460" y1="305" x2="516" y2="305" marker-end="url(#a)"/>
+
+  <line class="bus" x1="790" y1="300" x2="820" y2="300"/>
+  <text class="legend" x="828" y="304" font-size="12" fill="#a1a1aa">CAN bus</text>
+  <line class="eth" x1="790" y1="326" x2="820" y2="326"/>
+  <text class="legend" x="828" y="330" font-size="12" fill="#a1a1aa">Ethernet</text>
+</svg>
