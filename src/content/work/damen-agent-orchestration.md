@@ -4,7 +4,7 @@ summary: "One question, one answer across enterprise systems such as SAP and IBM
 context: "Damen Shipyards and MSc thesis, 2026"
 stack: ["LangGraph", "Microsoft Foundry", "MCP", "A2A", "Azure Container Apps", "Microsoft Entra ID", "REINFORCE"]
 order: 1
-tags: ["Agentic AI"]
+tags: ["Agentic AI", "Generative AI", "Machine Learning"]
 org: "Damen Shipyards"
 cover: "/diagrams/orchestration.svg"
 ---

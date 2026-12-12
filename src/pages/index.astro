@@ -7,6 +7,7 @@ const experience = all.filter((item) => item.data.kind === 'experience');
 const work = all.filter((item) => item.data.kind === 'project');
 const TAGS = ['Agentic AI', 'Generative AI', 'Machine Learning'] as const;
 const tagClass = (tag: string) => 'tag-' + tag.toLowerCase().replace(/ /g, '-');
+const SHORT: Record<string, string> = { 'Generative AI': 'GenAI', 'Machine Learning': 'ML' };
 ---
 
 <Base>
@@ -62,9 +63,9 @@ const tagClass = (tag: string) => 'tag-' + tag.toLowerCase().replace(/ /g, '-');
                 : <span class="cover-title">{item.data.title}</span>}
             </div>
             <div class="project-body">
+              {item.data.org && <div class="org">{item.data.org}</div>}
               <div class="labels">
-                {item.data.tags.map((tag) => <span class={`tag ${tagClass(tag)}`}>{tag}</span>)}
-                {item.data.org && <span class="label">{item.data.org}</span>}
+                {item.data.tags.map((tag) => <span class={`tag ${tagClass(tag)}`} title={tag}>{SHORT[tag] ?? tag}</span>)}
                 {item.data.inProgress && <span class="label">In progress</span>}
               </div>
               <h3>{item.data.title}</h3>
