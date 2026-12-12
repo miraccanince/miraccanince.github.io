@@ -1,9 +1,10 @@
 ---
 title: "FinTrace: balance investigation agent"
 summary: "When two financial systems show different balances for the same loan, it finds out why and shows the records behind every claim."
-context: "Personal project, 2026"
+context: "Independent project, 2026"
 stack: ["Python", "Ollama", "MCP", "SQLite", "FastAPI", "Docker"]
 order: 3
+tags: ["Agentic AI"]
 cover: "/diagrams/fintrace-how.svg"
 links:
   - label: "Code on GitHub"

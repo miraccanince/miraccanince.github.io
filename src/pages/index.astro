@@ -5,6 +5,8 @@ import Base from '../layouts/Base.astro';
 const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const experience = all.filter((item) => item.data.kind === 'experience');
 const work = all.filter((item) => item.data.kind === 'project');
+const TAGS = ['Agentic AI', 'Generative AI', 'Machine Learning'] as const;
+const tagClass = (tag: string) => 'tag-' + tag.toLowerCase().replace(/ /g, '-');
 ---
 
 <Base>
@@ -42,9 +44,17 @@ const work = all.filter((item) => item.data.kind === 'project');
 
   <section id="work" class="work">
     <h2>Projects</h2>
-    <ul class="projects">
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" class="filter active" data-filter="all" aria-pressed="true">All <span>{work.length}</span></button>
+      {TAGS.map((tag) => (
+        <button type="button" class="filter" data-filter={tag} aria-pressed="false">
+          {tag} <span>{work.filter((item) => item.data.tags.includes(tag)).length}</span>
+        </button>
+      ))}
+    </div>
+    <ul class="projects" id="project-grid">
       {work.map((item, i) => (
-        <li class="slide" style={`--i: ${i}`}>
+        <li class="slide" style={`--i: ${i}`} data-tags={item.data.tags.join('|')}>
           <a class="project" href={`/work/${item.id}`}>
             <div class="cover">
               {item.data.cover
@@ -52,7 +62,11 @@ const work = all.filter((item) => item.data.kind === 'project');
                 : <span class="cover-title">{item.data.title}</span>}
             </div>
             <div class="project-body">
-              <div class="context">{item.data.context}</div>
+              <div class="labels">
+                {item.data.tags.map((tag) => <span class={`tag ${tagClass(tag)}`}>{tag}</span>)}
+                {item.data.org && <span class="label">{item.data.org}</span>}
+                {item.data.inProgress && <span class="label">In progress</span>}
+              </div>
               <h3>{item.data.title}</h3>
               <p>{item.data.summary}</p>
               <span class="more">Read case study <span>&rarr;</span></span>
@@ -62,5 +76,22 @@ const work = all.filter((item) => item.data.kind === 'project');
       ))}
     </ul>
   </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');
+    const cards = document.querySelectorAll<HTMLElement>('#project-grid > li');
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter!;
+        buttons.forEach((b) => {
+          b.classList.toggle('active', b === button);
+          b.setAttribute('aria-pressed', String(b === button));
+        });
+        cards.forEach((card) => {
+          card.hidden = filter !== 'all' && !card.dataset.tags!.split('|').includes(filter);
+        });
+      });
+    });
+  </script>
 </Base>
 

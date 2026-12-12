@@ -1,9 +1,10 @@
 ---
 title: "Local knowledge base for company documents"
 summary: "One place to ask questions across manuals, guidelines and product lists, with the page or row behind every answer, and no data leaving the machine."
-context: "Personal project, 2026"
+context: "Independent project, 2026"
 stack: ["Python", "ChromaDB", "Ollama", "FastAPI", "Streamlit", "Docker"]
 order: 5
+tags: ["Generative AI"]
 cover: "/diagrams/rag-how.svg"
 links:
   - label: "Code on GitHub"

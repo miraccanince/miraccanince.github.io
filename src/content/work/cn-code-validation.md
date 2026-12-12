@@ -4,6 +4,8 @@ summary: "Checks every product's customs code against the official EU list, sugg
 context: "Damen Shipyards, 2026"
 stack: ["Python", "Azure AI Foundry", "Azure SQL Database", "Function tools"]
 order: 2
+tags: ["Agentic AI"]
+org: "Damen Shipyards"
 cover: "/diagrams/cn-how.svg"
 ---
 

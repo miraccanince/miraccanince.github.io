@@ -1,9 +1,11 @@
 ---
 title: "Farm loan review assistant"
 summary: "Compares a farm's loan documents with each other and with the bank's records, and shows every mismatch with its source. The decision stays with the account manager."
-context: "In progress · personal project, 2026"
+context: "In progress · independent project, 2026"
 stack: ["Python", "LangGraph", "MCP", "A2A", "SQLite"]
-order: 6
+order: 7
+tags: ["Agentic AI"]
+inProgress: true
 cover: "/diagrams/agri-how.svg"
 ---
 

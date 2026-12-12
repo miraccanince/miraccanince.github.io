@@ -1,9 +1,10 @@
 ---
 title: "Brand compliance agent"
 summary: "Turns a brand guidelines PDF into clear rules and checks every ad against them, with the same result every time."
-context: "Personal project, 2026"
+context: "Independent project, 2026"
 stack: ["Python", "LangGraph", "Ollama", "FastAPI", "Streamlit"]
 order: 4
+tags: ["Agentic AI", "Generative AI"]
 cover: "/diagrams/brand-how.svg"
 links:
   - label: "Code on GitHub"

@@ -1,9 +1,10 @@
 ---
 title: "Predictive maintenance with alerts people can trust"
 summary: "Predicts machine failures from sensor and software data, and explains every alert so operators know why it fired."
-context: "Personal project, 2026"
+context: "Independent project, 2026"
 stack: ["Python", "XGBoost", "SHAP", "FastAPI", "PostgreSQL", "Ollama", "Docker"]
-order: 7
+order: 6
+tags: ["Machine Learning"]
 cover: "/diagrams/pm-how.svg"
 links:
   - label: "Code on GitHub"
