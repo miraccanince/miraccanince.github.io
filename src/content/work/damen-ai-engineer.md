@@ -28,4 +28,4 @@ I used Microsoft Foundry for the SAP and IBM Maximo agents. To see whether anoth
 
 - [AI agent orchestration](/work/damen-agent-orchestration/) lets a sales engineer ask one question about a part and see the equipment record and stock information behind the answer.
 - [Customs code validation](/work/cn-code-validation/) checks a product against the official EU list and suggests up to three alternatives. A person reviews and approves each change.
-- For my MSc thesis, I compared three ways of choosing the next task across 207 runs. The results were similar, so I recommended the simpler rule-based approach.
+- My MSc thesis, written at Damen, compares rule-based and learned orchestration of these agents.

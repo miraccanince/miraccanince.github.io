@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 170" font-family="Inter Variable, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t d">
-  <title id="t">13 unsuccessful runs out of 207</title>
-  <desc id="d">11 invalid plans and 2 other failures across 207 benchmark runs.</desc>
+  <title id="t">Where failures came from</title>
+  <desc id="d">Planner errors: 15. Wrong task selection: 2.</desc>
   <style>
     .title { font-size: 15px; font-weight: 700; fill: #f5f5f5; }
     .label { font-size: 13.5px; fill: #d4d4d8; }
@@ -13,15 +13,15 @@
       <stop offset="1" stop-color="#22d3ee"/>
     </linearGradient>
   </defs>
-  <text class="title" x="10" y="26">13 unsuccessful runs out of 207</text>
+  <text class="title" x="10" y="26">Where failures came from</text>
 
-  <text class="label" x="10" y="72">Invalid plan</text>
+  <text class="label" x="10" y="72">Planner error</text>
   <rect class="track" x="180" y="56" width="380" height="24" rx="6"/>
   <rect fill="url(#g)" x="180" y="56" width="380" height="24" rx="6"/>
-  <text class="value" x="572" y="73">11</text>
+  <text class="value" x="572" y="73">15</text>
 
-  <text class="label" x="10" y="126">Other failures</text>
+  <text class="label" x="10" y="126">Wrong task selection</text>
   <rect class="track" x="180" y="110" width="380" height="24" rx="6"/>
-  <rect fill="url(#g)" x="180" y="110" width="69" height="24" rx="6"/>
+  <rect fill="url(#g)" x="180" y="110" width="51" height="24" rx="6"/>
   <text class="value" x="572" y="127">2</text>
 </svg>

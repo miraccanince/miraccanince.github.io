@@ -11,44 +11,42 @@ cover: "/diagrams/orchestration.svg"
 
 ## Why
 
-![Before: a sales engineer logs into SAP and IBM Maximo separately and connects the results by hand, for every question](/diagrams/why-before.svg)
+![Before: a sales engineer searches SAP, IBM Maximo and Salesforce separately and connects the results by hand, for every question](/diagrams/why-before.svg)
 
-Every customer question started the same routine: log into SAP, log into IBM Maximo, search both, copy what you find and piece the answer together by hand. Sales engineers at Damen repeat that routine over and over, for question after question.
+A single customer question can send a sales engineer to three places. They might check SAP for stock, IBM Maximo for equipment details and Salesforce for the main contact on a sales opportunity. Then they have to piece the answer together by hand.
 
-The cost is more than time. Every hour spent searching is an hour not spent with the customer, answers reach the customer later, and when records from two systems are joined by hand, a small mismatch can slip into what the customer is told.
+The cost is more than time. Every hour spent searching is an hour not spent with the customer, answers reach the customer later, and when records from different systems are joined by hand, a small mismatch can slip into what the customer is told.
 
 Automating the search was the easy part. The hard part: each system has its own owners and access rules, and every answer has to show where each fact came from.
 
 ## How
 
-![The orchestrator routes equipment questions to IBM Maximo, stock questions to SAP and sales opportunity questions to a Copilot Studio agent using sample Salesforce data.](/diagrams/orchestration.svg)
+![The orchestrator connects to Maximo and SAP via A2A and to a Salesforce agent in Copilot Studio via Direct Line.](/diagrams/orchestration.svg)
 
-I built the orchestrator and two agents in Microsoft Foundry. If a sales engineer asks whether a spare part is in stock, the Maximo agent can identify the part from the equipment record. The SAP agent can then check stock for that part. Each answer shows where the information came from.
+An orchestrator agent takes the question, plans the steps with an AI model and selects the right agents. It talks to the Maximo and SAP agents over A2A. Each reaches its system through its own MCP server.
 
-The planner reads a short description of what each agent can do. Before a task runs, the system checks that the agent has permission to do it and that the required details came from the question or an earlier result.
+I connected a third agent through Direct Line. Built in Microsoft Copilot Studio, it looks up the main contact for a sales opportunity using sample Salesforce data.
 
-Could an agent built on another platform join the same team? I built a third agent in Microsoft Copilot Studio using sample Salesforce records. I connected it and described what it could do. The planner used its existing instructions.
+The model plans, but code decides what runs: every input must come from the question or from an earlier result, limits are enforced, and when required information is missing the orchestrator stops instead of guessing.
+
+- Built with LangGraph and Microsoft Foundry; MCP servers on Azure Container Apps with Microsoft Entra ID, Managed Identities, access control and execution tracing.
+- Developed together with the end users, from the first prototype to testing, and demonstrated to business and technical stakeholders.
 
 ## What
 
-![A sales engineer can see which records the agents used and why a search stopped if information was missing.](/diagrams/what-after.svg)
+![What the sales engineer sees: example steps for Maximo, SAP and Salesforce, one answer with a source for every fact, and the three ways a run can end](/diagrams/what-after.svg)
 
-In one pilot, I asked who the main contact was for a sales opportunity. The planner chose the Copilot Studio agent and returned the contact from the sample record. In a separate test, it chose SAP for a stock question.
+A sales engineer asks one question and gets one answer drawn from the relevant records, with a source reference for every fact.
 
-<div class="stats">
-  <div class="stat"><span class="stat-value">3</span><span class="stat-label">Specialist agents</span></div>
-  <div class="stat"><span class="stat-value">2</span><span class="stat-label">Agent platforms</span></div>
-</div>
-
-### Which task should run next?
-
-For my MSc thesis, I compared fixed rules with a policy that learned from previous runs. This earlier benchmark used the SAP and Maximo agents with sample data. I ran each scenario three times with each of three configurations.
+For my MSc thesis I compared two ways of choosing the next step: fixed rules based on task dependencies, and a policy trained with reinforcement learning (REINFORCE). Both ran on the same agents, checks and scenarios.
 
 <div class="stats">
-  <div class="stat"><span class="stat-value">23</span><span class="stat-label">Scenarios</span></div>
-  <div class="stat"><span class="stat-value">207</span><span class="stat-label">Benchmark runs</span></div>
+  <div class="stat"><span class="stat-value">100</span><span class="stat-label">scenarios</span></div>
+  <div class="stat"><span class="stat-value">300</span><span class="stat-label">agent calls</span></div>
+  <div class="stat"><span class="stat-value">14-15 s</span><span class="stat-label">latency</span></div>
+  <div class="stat"><span class="stat-value">~9,000</span><span class="stat-label">tokens per call</span></div>
 </div>
 
-![Of 13 unsuccessful runs, 11 had invalid plans and two had other causes.](/diagrams/failures.svg)
+![Where failures came from: planner error 15, wrong task selection 2](/diagrams/failures.svg)
 
-When I reviewed the results, 11 of the 13 unsuccessful runs had invalid plans. The approaches performed similarly, so I recommended starting with the simpler rules and focusing on how the planner interprets requests.
+Both approaches gave similar results. So the recommendation is to start with the rule-based orchestrator, which is simpler to run and to explain, and to consider the learned policy once workflows grow more complex, with more systems and more choices at each step.

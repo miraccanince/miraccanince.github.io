@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" font-family="Inter Variable, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">What the sales engineer sees: one question, one answer with sources</title>
-  <desc id="d">A chat answer shows the steps the orchestrator took, first the Maximo agent and then the SAP agent using the Maximo result, and one answer in which every fact carries its source. The run ends in one of three ways: a full answer with sources, a stop because required information is missing, or a stop because a limit was reached.</desc>
+  <desc id="d">An example shows Maximo finding equipment, SAP using the result and Salesforce finding the opportunity contact. Each fact carries its source. The run ends in one of three ways: a full answer with sources, a stop because required information is missing, or a stop because a limit was reached.</desc>
   <style>
     .card { fill: #111113; stroke: #3f3f46; stroke-width: 1.5; }
     .panel { fill: #18181b; stroke: #27272a; stroke-width: 1; }
@@ -25,27 +25,31 @@
   <rect class="qbar" x="318" y="60" width="160" height="8" rx="4"/>
 
   <!-- Steps -->
-  <rect class="panel" x="34" y="96" width="562" height="92" rx="10"/>
+  <rect class="panel" x="34" y="96" width="562" height="120" rx="10"/>
   <text class="small" x="50" y="120">STEPS</text>
   <circle class="ok" cx="56" cy="142" r="5"/>
   <text class="step" x="70" y="147">Maximo agent</text>
-  <text class="muted" x="180" y="147">finds the equipment record</text>
+  <text class="muted" x="206" y="147">finds the equipment record</text>
   <circle class="ok" cx="56" cy="170" r="5"/>
   <text class="step" x="70" y="175">SAP agent</text>
-  <text class="muted" x="180" y="175">uses the Maximo result as its input</text>
+  <text class="muted" x="206" y="175">uses the Maximo result as its input</text>
+
+  <circle class="ok" cx="56" cy="198" r="5"/>
+  <text class="step" x="70" y="203">Salesforce agent</text>
+  <text class="muted" x="206" y="203">finds the main contact for the sales opportunity</text>
 
   <!-- Answer -->
-  <text class="title" x="34" y="222">Answer</text>
-  <rect class="bar" x="34" y="246" width="300" height="9" rx="4.5"/>
-  <rect class="chip" x="490" y="239" width="106" height="22" rx="11"/>
-  <text class="chiptext" x="543" y="254" text-anchor="middle">IBM Maximo</text>
-  <rect class="bar" x="34" y="286" width="240" height="9" rx="4.5"/>
-  <rect class="chip" x="490" y="279" width="106" height="22" rx="11"/>
-  <text class="chiptext" x="543" y="294" text-anchor="middle">SAP</text>
-  <rect class="bar" x="34" y="326" width="270" height="9" rx="4.5"/>
-  <rect class="chip" x="490" y="319" width="106" height="22" rx="11"/>
-  <text class="chiptext" x="543" y="334" text-anchor="middle">SAP</text>
-  <text class="muted" x="34" y="382">Every fact links back to the system it came from.</text>
+  <text class="title" x="34" y="246">Answer</text>
+  <rect class="bar" x="34" y="270" width="300" height="9" rx="4.5"/>
+  <rect class="chip" x="490" y="263" width="106" height="22" rx="11"/>
+  <text class="chiptext" x="543" y="278" text-anchor="middle">IBM Maximo</text>
+  <rect class="bar" x="34" y="310" width="240" height="9" rx="4.5"/>
+  <rect class="chip" x="490" y="303" width="106" height="22" rx="11"/>
+  <text class="chiptext" x="543" y="318" text-anchor="middle">SAP</text>
+  <rect class="bar" x="34" y="350" width="270" height="9" rx="4.5"/>
+  <rect class="chip" x="490" y="343" width="106" height="22" rx="11"/>
+  <text class="chiptext" x="543" y="358" text-anchor="middle">Salesforce</text>
+  <text class="muted" x="34" y="392">Every fact links back to the system it came from.</text>
 
   <!-- Possible outcomes -->
   <text class="small" x="660" y="46">EVERY RUN ENDS IN ONE OF THREE WAYS</text>
