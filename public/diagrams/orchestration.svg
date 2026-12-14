@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 85 980 370" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 85 1020 370" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">Orchestrator coordinating Maximo, SAP and Salesforce agents</title>
-  <desc id="d">A user sends a goal to the orchestrator in Microsoft Foundry, whose AI model plans the steps while code checks each task and calls the Maximo and SAP agents in Foundry over A2A. Both use their own MCP servers. The orchestrator calls a Salesforce agent in Copilot Studio via Direct Line. A budget record is reserved and settled per goal.</desc>
+  <desc id="d">A user sends a goal to the orchestrator in Microsoft Foundry, whose AI model plans the steps while code checks each task and calls the Maximo and SAP agents in Foundry over A2A. Both use their own MCP servers hosted on Azure Container Apps. The orchestrator calls a Salesforce agent in Copilot Studio via Direct Line. A budget record is reserved and settled per goal.</desc>
   <style>
     .box { fill: #161618; stroke: #3f3f46; stroke-width: 1.5; }
     .main { stroke: #7c5cff; stroke-width: 2.5; }
@@ -23,8 +23,8 @@
 
   <!-- Column headers -->
   <text class="head" x="595" y="105" text-anchor="middle">AGENTS</text>
-  <text class="head" x="760" y="105" text-anchor="middle">MCP SERVERS</text>
-  <text class="head" x="905" y="105" text-anchor="middle">SYSTEMS</text>
+  <text class="head" x="780" y="105" text-anchor="middle">MCP SERVERS</text>
+  <text class="head" x="945" y="105" text-anchor="middle">SYSTEMS</text>
 
   <!-- User -->
   <rect class="box data" x="10" y="160" width="120" height="80" rx="8"/>
@@ -57,25 +57,27 @@
   <rect class="box" x="525" y="345" width="140" height="60" rx="8"/>
   <text class="title" x="595" y="371" text-anchor="middle">Salesforce</text>
   <text class="platform" x="595" y="390" text-anchor="middle">Copilot Studio</text>
-  <rect class="box data" x="850" y="345" width="115" height="60" rx="8"/>
-  <text class="title" x="907" y="380" text-anchor="middle">Salesforce</text>
+  <rect class="box data" x="890" y="345" width="115" height="60" rx="8"/>
+  <text class="title" x="947" y="380" text-anchor="middle">Salesforce</text>
   <path class="line" d="M460 285 V365 H523" marker-end="url(#a)"/>
   <path class="line dash" d="M525 385 H450 V287" marker-end="url(#a)"/>
   <text class="note" x="499" y="320" text-anchor="middle">Direct Line</text>
-  <line class="line" x1="665" y1="365" x2="848" y2="365" marker-end="url(#a)"/>
-  <line class="line dash" x1="850" y1="385" x2="667" y2="385" marker-end="url(#a)"/>
+  <line class="line" x1="665" y1="365" x2="888" y2="365" marker-end="url(#a)"/>
+  <line class="line dash" x1="890" y1="385" x2="667" y2="385" marker-end="url(#a)"/>
 
   <!-- MCP servers -->
-  <rect class="box" x="695" y="125" width="130" height="60" rx="8"/>
-  <text class="title" x="760" y="160" text-anchor="middle">Maximo MCP</text>
-  <rect class="box" x="695" y="235" width="130" height="60" rx="8"/>
-  <text class="title" x="760" y="270" text-anchor="middle">SAP MCP</text>
+  <rect class="box" x="695" y="125" width="170" height="60" rx="8"/>
+  <text class="title" x="780" y="151" text-anchor="middle">Maximo MCP</text>
+  <text class="platform" x="780" y="170" text-anchor="middle">Azure Container Apps</text>
+  <rect class="box" x="695" y="235" width="170" height="60" rx="8"/>
+  <text class="title" x="780" y="261" text-anchor="middle">SAP MCP</text>
+  <text class="platform" x="780" y="280" text-anchor="middle">Azure Container Apps</text>
 
   <!-- Data -->
-  <rect class="box data" x="850" y="125" width="115" height="60" rx="8"/>
-  <text class="title" x="907" y="160" text-anchor="middle">IBM Maximo</text>
-  <rect class="box data" x="850" y="235" width="115" height="60" rx="8"/>
-  <text class="title" x="907" y="270" text-anchor="middle">SAP</text>
+  <rect class="box data" x="890" y="125" width="115" height="60" rx="8"/>
+  <text class="title" x="947" y="160" text-anchor="middle">IBM Maximo</text>
+  <rect class="box data" x="890" y="235" width="115" height="60" rx="8"/>
+  <text class="title" x="947" y="270" text-anchor="middle">SAP</text>
 
   <!-- User <-> orchestrator -->
   <line class="line" x1="130" y1="190" x2="188" y2="190" marker-end="url(#a)"/>
@@ -100,10 +102,10 @@
   <line class="line dash" x1="695" y1="275" x2="667" y2="275" marker-end="url(#a)"/>
 
   <!-- MCP <-> data -->
-  <line class="line" x1="825" y1="145" x2="848" y2="145" marker-end="url(#a)"/>
-  <line class="line dash" x1="850" y1="165" x2="827" y2="165" marker-end="url(#a)"/>
-  <line class="line" x1="825" y1="255" x2="848" y2="255" marker-end="url(#a)"/>
-  <line class="line dash" x1="850" y1="275" x2="827" y2="275" marker-end="url(#a)"/>
+  <line class="line" x1="865" y1="145" x2="888" y2="145" marker-end="url(#a)"/>
+  <line class="line dash" x1="890" y1="165" x2="867" y2="165" marker-end="url(#a)"/>
+  <line class="line" x1="865" y1="255" x2="888" y2="255" marker-end="url(#a)"/>
+  <line class="line dash" x1="890" y1="275" x2="867" y2="275" marker-end="url(#a)"/>
 
   <!-- Notes and legend -->
   <line class="line" x1="525" y1="433" x2="565" y2="433" marker-end="url(#a)"/>
