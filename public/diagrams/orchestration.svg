@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 85 980 370" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">Orchestrator coordinating Maximo, SAP and Salesforce agents</title>
-  <desc id="d">A user sends a goal to the orchestrator agent, whose AI model plans the steps while code checks each task and calls the Maximo and SAP agents over A2A. Both use their own MCP servers. The orchestrator calls a Salesforce agent in Copilot Studio via Direct Line using sample data. A budget record is reserved and settled per goal.</desc>
+  <desc id="d">A user sends a goal to the orchestrator agent, whose AI model plans the steps while code checks each task and calls the Maximo and SAP agents over A2A. Both use their own MCP servers. The orchestrator calls a Salesforce agent in Copilot Studio via Direct Line. A budget record is reserved and settled per goal.</desc>
   <style>
     .box { fill: #161618; stroke: #3f3f46; stroke-width: 1.5; }
     .main { stroke: #7c5cff; stroke-width: 2.5; }
@@ -53,16 +53,15 @@
   <text class="text" x="595" y="280" text-anchor="middle">agent</text>
 
   <rect class="box" x="525" y="345" width="140" height="60" rx="8"/>
-  <text class="title" x="595" y="371" text-anchor="middle">Salesforce</text>
-  <text class="text" x="595" y="390" text-anchor="middle">agent</text>
-  <rect class="box data" x="695" y="345" width="270" height="60" rx="8"/>
-  <text class="title" x="830" y="371" text-anchor="middle">Microsoft Copilot Studio</text>
-  <text class="text" x="830" y="390" text-anchor="middle">sample Salesforce records</text>
+  <text class="title" x="595" y="371" text-anchor="middle">Salesforce agent</text>
+  <text class="text" x="595" y="390" text-anchor="middle">Copilot Studio</text>
+  <rect class="box data" x="850" y="345" width="115" height="60" rx="8"/>
+  <text class="title" x="907" y="380" text-anchor="middle">Salesforce</text>
   <path class="line" d="M460 285 V365 H523" marker-end="url(#a)"/>
   <path class="line dash" d="M525 385 H450 V287" marker-end="url(#a)"/>
   <text class="note" x="499" y="320" text-anchor="middle">Direct Line</text>
-  <line class="line" x1="665" y1="365" x2="693" y2="365" marker-end="url(#a)"/>
-  <line class="line dash" x1="695" y1="385" x2="667" y2="385" marker-end="url(#a)"/>
+  <line class="line" x1="665" y1="365" x2="848" y2="365" marker-end="url(#a)"/>
+  <line class="line dash" x1="850" y1="385" x2="667" y2="385" marker-end="url(#a)"/>
 
   <!-- MCP servers -->
   <rect class="box" x="695" y="125" width="130" height="60" rx="8"/>
