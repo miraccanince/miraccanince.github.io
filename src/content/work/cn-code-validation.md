@@ -6,7 +6,7 @@ stack: ["Python", "Microsoft Foundry", "Azure SQL Database", "Function tools"]
 order: 2
 tags: ["Agentic AI"]
 org: "Damen Shipyards"
-cover: "/diagrams/cn-how.svg"
+cover: "/diagrams/cn-cover.svg"
 ---
 
 ## Why

@@ -1,8 +1,8 @@
 ---
 title: "AI Engineer at Damen Shipyards"
-summary: "Building AI agents on enterprise systems such as SAP and IBM Maximo, together with the people who use them every day."
+summary: "I work with sales engineers and customs specialists to build agents that answer product questions and check export codes."
 context: "Aug 2026 - present · internship and MSc thesis"
-stack: ["LangGraph", "Microsoft Foundry", "MCP", "A2A", "Azure", "Microsoft Entra ID"]
+stack: ["LangGraph", "Microsoft Foundry", "Microsoft Copilot Studio", "MCP", "A2A", "Azure", "Microsoft Entra ID"]
 order: 1
 kind: "experience"
 cover: "/diagrams/damen-how.svg"
@@ -20,14 +20,12 @@ My role in Damen's Data & AI team: find where AI agents can take that searching 
 
 I start with the people who do the work, not with the technology. I sit with them, watch how they search, and build a first version as soon as possible. They test it, I change it based on what they tell me, and once it works for them I demonstrate it to the business and technical stakeholders.
 
-The agents run on Microsoft Foundry and LangGraph. Each one reaches its system through its own MCP server on Azure, with Entra ID sign-in, managed identities, access control and a trace of every step.
+I used Microsoft Foundry for the SAP and IBM Maximo agents. To see whether another team could bring an agent built on a different platform, I connected a Microsoft Copilot Studio agent using sample Salesforce data.
 
 ## What
 
-![What I delivered: an orchestrator across SAP and IBM Maximo, a customs code validation agent, and an MSc thesis comparing two ways to orchestrate agents](/diagrams/damen-what.svg)
+![Two projects for sales and customs teams, and an MSc thesis comparing ways to choose the next task.](/diagrams/damen-what.svg)
 
-- [AI agent orchestration on enterprise systems](/work/damen-agent-orchestration/): one question, one answer across SAP and IBM Maximo, with a source for every fact.
-- [Customs code validation agent](/work/cn-code-validation/): checks every product's customs code against the official EU list and leaves every change to a person.
-- My MSc thesis, written at Damen, compares rule-based and learned orchestration of these agents.
-
-The agents are connected to Damen's live enterprise systems.
+- [AI agent orchestration](/work/damen-agent-orchestration/) lets a sales engineer ask one question about a part and see the equipment record and stock information behind the answer.
+- [Customs code validation](/work/cn-code-validation/) checks a product against the official EU list and suggests up to three alternatives. A person reviews and approves each change.
+- For my MSc thesis, I compared three ways of choosing the next task across 207 runs. The results were similar, so I recommended the simpler rule-based approach.

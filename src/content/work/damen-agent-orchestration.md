@@ -2,7 +2,7 @@
 title: "AI agent orchestration on enterprise systems"
 summary: "One question, one answer across enterprise systems such as SAP and IBM Maximo, with a source for every fact."
 context: "Damen Shipyards and MSc thesis, 2026"
-stack: ["LangGraph", "Microsoft Foundry", "MCP", "A2A", "Azure Container Apps", "Microsoft Entra ID", "REINFORCE"]
+stack: ["LangGraph", "Microsoft Foundry", "Microsoft Copilot Studio", "MCP", "A2A", "Azure Container Apps", "Microsoft Entra ID", "REINFORCE"]
 order: 1
 tags: ["Agentic AI", "Generative AI", "Machine Learning"]
 org: "Damen Shipyards"
@@ -21,30 +21,34 @@ Automating the search was the easy part. The hard part: each system has its own 
 
 ## How
 
-![Orchestrator coordinating an IBM Maximo agent and an SAP agent over A2A, each agent using its own MCP server](/diagrams/orchestration.svg)
+![The orchestrator routes equipment questions to IBM Maximo, stock questions to SAP and sales opportunity questions to a Copilot Studio agent using sample Salesforce data.](/diagrams/orchestration.svg)
 
-An orchestrator agent takes the question, plans the steps with an AI model and sends tasks to a Maximo agent and an SAP agent. The agents talk over A2A, and each one reaches its system only through its own MCP server.
+I built the orchestrator and two agents in Microsoft Foundry. If a sales engineer asks whether a spare part is in stock, the Maximo agent can identify the part from the equipment record. The SAP agent can then check stock for that part. Each answer shows where the information came from.
 
-The model plans, but code decides what runs: every input must come from the question or from an earlier result, limits are enforced, and when required information is missing the orchestrator stops instead of guessing.
+The planner reads a short description of what each agent can do. Before a task runs, the system checks that the agent has permission to do it and that the required details came from the question or an earlier result.
 
-- Built with LangGraph and Microsoft Foundry; MCP servers on Azure Container Apps with Microsoft Entra ID, Managed Identities, access control and execution tracing.
-- Developed together with the end users, from the first prototype to testing, and demonstrated to business and technical stakeholders.
+Could an agent built on another platform join the same team? I built a third agent in Microsoft Copilot Studio using sample Salesforce records. I connected it and described what it could do. The planner used its existing instructions.
 
 ## What
 
-![What the sales engineer sees: the steps taken, one answer with a source for every fact, and the three ways a run can end](/diagrams/what-after.svg)
+![A sales engineer can see which records the agents used and why a search stopped if information was missing.](/diagrams/what-after.svg)
 
-A sales engineer asks one question and gets one answer drawn from both systems, with a source reference for every fact.
-
-For my MSc thesis I compared two ways of choosing the next step: fixed rules based on task dependencies, and a policy trained with reinforcement learning (REINFORCE). Both ran on the same agents, checks and scenarios.
+In one pilot, I asked who the main contact was for a sales opportunity. The planner chose the Copilot Studio agent and returned the contact from the sample record. In a separate test, it chose SAP for a stock question.
 
 <div class="stats">
-  <div class="stat"><span class="stat-value">100</span><span class="stat-label">scenarios</span></div>
-  <div class="stat"><span class="stat-value">300</span><span class="stat-label">agent calls</span></div>
-  <div class="stat"><span class="stat-value">14-15 s</span><span class="stat-label">latency</span></div>
-  <div class="stat"><span class="stat-value">~9,000</span><span class="stat-label">tokens per call</span></div>
+  <div class="stat"><span class="stat-value">3</span><span class="stat-label">Specialist agents</span></div>
+  <div class="stat"><span class="stat-value">2</span><span class="stat-label">Agent platforms</span></div>
 </div>
 
-![Where failures came from: planner error 15, wrong task selection 2](/diagrams/failures.svg)
+### Which task should run next?
 
-Both approaches gave similar results. So the recommendation is to start with the rule-based orchestrator, which is simpler to run and to explain, and to consider the learned policy once workflows grow more complex, with more systems and more choices at each step.
+For my MSc thesis, I compared fixed rules with a policy that learned from previous runs. This earlier benchmark used the SAP and Maximo agents with sample data. I ran each scenario three times with each of three configurations.
+
+<div class="stats">
+  <div class="stat"><span class="stat-value">23</span><span class="stat-label">Scenarios</span></div>
+  <div class="stat"><span class="stat-value">207</span><span class="stat-label">Benchmark runs</span></div>
+</div>
+
+![Of 13 unsuccessful runs, 11 had invalid plans and two had other causes.](/diagrams/failures.svg)
+
+When I reviewed the results, 11 of the 13 unsuccessful runs had invalid plans. The approaches performed similarly, so I recommended starting with the simpler rules and focusing on how the planner interprets requests.
