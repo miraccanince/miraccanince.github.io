@@ -2,7 +2,7 @@
 title: "Customs code validation agent"
 summary: "Checks every product's customs code against the official EU list, suggests verified alternatives and leaves every change to a person."
 context: "Damen Shipyards, 2026"
-stack: ["Python", "Azure AI Foundry", "Azure SQL Database", "Function tools"]
+stack: ["Python", "Microsoft Foundry", "Azure SQL Database", "Function tools"]
 order: 2
 tags: ["Agentic AI"]
 org: "Damen Shipyards"
@@ -27,7 +27,7 @@ The model compares and ranks, but code decides. The model never writes a code on
 
 A person approves every change with their name. The change goes into a log and an import file; the agent never writes into the product system itself.
 
-- A prompt agent in Azure AI Foundry with Python function tools (check product, check list, suggest, approve), with the product data and the CN reference in Azure SQL Database.
+- A prompt agent in Microsoft Foundry with Python function tools (check product, check list, suggest, approve), with the product data and the CN reference in Azure SQL Database.
 - Plain Python without an agent framework, a lightweight web UI, and lists returned as Excel files.
 
 ## What
