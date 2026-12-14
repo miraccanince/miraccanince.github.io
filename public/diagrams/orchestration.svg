@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 85 980 370" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">Orchestrator coordinating Maximo, SAP and Salesforce agents</title>
-  <desc id="d">A user sends a goal to the orchestrator agent, whose AI model plans the steps while code checks each task and calls the Maximo and SAP agents over A2A. Both use their own MCP servers. The orchestrator calls a Salesforce agent in Copilot Studio via Direct Line. A budget record is reserved and settled per goal.</desc>
+  <desc id="d">A user sends a goal to the orchestrator in Microsoft Foundry, whose AI model plans the steps while code checks each task and calls the Maximo and SAP agents in Foundry over A2A. Both use their own MCP servers. The orchestrator calls a Salesforce agent in Copilot Studio via Direct Line. A budget record is reserved and settled per goal.</desc>
   <style>
     .box { fill: #161618; stroke: #3f3f46; stroke-width: 1.5; }
     .main { stroke: #7c5cff; stroke-width: 2.5; }
@@ -8,7 +8,8 @@
     .budget { fill: #1a1430; stroke: #7c5cff; }
     .title { font-size: 15px; font-weight: 700; fill: #f5f5f5; }
     .text { font-size: 13px; fill: #a1a1aa; }
-    .head { font-size: 13px; font-weight: 600; fill: #a1a1aa; letter-spacing: 0.08em; }
+    .platform { font-size: 13px; font-weight: 600; fill: #c4b5fd; }
+    .head { font-size: 13px; font-weight: 800; fill: #e4e4e7; letter-spacing: 0.08em; }
     .note { font-size: 12.5px; fill: #a1a1aa; }
     .line { stroke: #71717a; stroke-width: 1.6; fill: none; }
     .dash { stroke-dasharray: 5 4; }
@@ -32,12 +33,13 @@
 
   <!-- Orchestrator -->
   <rect class="box main" x="190" y="115" width="280" height="170" rx="10"/>
-  <text class="title" x="330" y="145" text-anchor="middle">Orchestrator agent</text>
-  <text class="text" x="330" y="165" text-anchor="middle">rule-based or learned (REINFORCE)</text>
-  <text class="text" x="330" y="195" text-anchor="middle">AI model plans the steps,</text>
-  <text class="text" x="330" y="213" text-anchor="middle">code checks every task,</text>
-  <text class="text" x="330" y="231" text-anchor="middle">enforces limits,</text>
-  <text class="text" x="330" y="249" text-anchor="middle">answers or stops</text>
+  <text class="title" x="330" y="140" text-anchor="middle">Orchestrator</text>
+  <text class="platform" x="330" y="159" text-anchor="middle">Foundry</text>
+  <text class="text" x="330" y="181" text-anchor="middle">rule-based or learned (REINFORCE)</text>
+  <text class="text" x="330" y="211" text-anchor="middle">AI model plans the steps,</text>
+  <text class="text" x="330" y="229" text-anchor="middle">code checks every task,</text>
+  <text class="text" x="330" y="247" text-anchor="middle">enforces limits,</text>
+  <text class="text" x="330" y="265" text-anchor="middle">answers or stops</text>
 
   <!-- Budget record -->
   <rect class="box budget" x="215" y="345" width="230" height="58" rx="8"/>
@@ -47,14 +49,14 @@
   <!-- Agents -->
   <rect class="box" x="525" y="125" width="140" height="60" rx="8"/>
   <text class="title" x="595" y="151" text-anchor="middle">Maximo</text>
-  <text class="text" x="595" y="170" text-anchor="middle">agent</text>
+  <text class="platform" x="595" y="170" text-anchor="middle">Foundry</text>
   <rect class="box" x="525" y="235" width="140" height="60" rx="8"/>
   <text class="title" x="595" y="261" text-anchor="middle">SAP</text>
-  <text class="text" x="595" y="280" text-anchor="middle">agent</text>
+  <text class="platform" x="595" y="280" text-anchor="middle">Foundry</text>
 
   <rect class="box" x="525" y="345" width="140" height="60" rx="8"/>
-  <text class="title" x="595" y="371" text-anchor="middle">Salesforce agent</text>
-  <text class="text" x="595" y="390" text-anchor="middle">Copilot Studio</text>
+  <text class="title" x="595" y="371" text-anchor="middle">Salesforce</text>
+  <text class="platform" x="595" y="390" text-anchor="middle">Copilot Studio</text>
   <rect class="box data" x="850" y="345" width="115" height="60" rx="8"/>
   <text class="title" x="907" y="380" text-anchor="middle">Salesforce</text>
   <path class="line" d="M460 285 V365 H523" marker-end="url(#a)"/>
